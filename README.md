@@ -24,7 +24,7 @@ Product search, cart operations and API 1–6 belong to Team 8.
 | `test-cases/` | Manual test cases and the execution log |
 | `api/` | Postman collection for API 7–14 |
 | `automation/` | Playwright suite (after Phase 2) |
-| `evidence/` | Screenshots that support defect reports |
+| `evidence/` | Screenshots not attached to an issue (e.g. Dec 5 and Dec 7 checks) |
 
 ## Defects
 
