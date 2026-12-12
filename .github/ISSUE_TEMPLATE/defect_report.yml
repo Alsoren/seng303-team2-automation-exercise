@@ -21,11 +21,21 @@ body:
         - Low — cosmetic, barely noticeable
     validations:
       required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact on the user
+      description: In plain words, what goes wrong for the user.
+      placeholder: e.g. A user can place an order with an invalid card number.
+    validations:
+      required: true
   - type: input
     id: testcase
     attributes:
       label: Test case ID
       placeholder: e.g. TC-F3-012
+    validations:
+      required: true
   - type: input
     id: risk
     attributes:
@@ -35,6 +45,7 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
+      description: Numbered, no gaps, as few steps as possible (ideally fewer than 7).
       placeholder: |
         1. Go to ...
         2. Enter ...
@@ -54,11 +65,26 @@ body:
       description: For API cases, give the HTTP status, responseCode, message and, if relevant, the Content-Type and Allow headers.
     validations:
       required: true
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: Reproducibility
+      options: [Always, Sometimes, Once]
+    validations:
+      required: true
+  - type: input
+    id: attempts
+    attributes:
+      label: Attempts
+      description: How many times you ran it and how many times it failed.
+      placeholder: e.g. 2 of 2 (first run and one re-run)
+    validations:
+      required: true
   - type: input
     id: when
     attributes:
       label: Test date and time
-      placeholder: e.g. 2026-12-14 15:30 (Europe/Istanbul)
+      placeholder: e.g. 14.12.2026 15:30
     validations:
       required: true
   - type: input
@@ -72,11 +98,13 @@ body:
     id: evidence
     attributes:
       label: Evidence
-      description: Attach screenshots. Hide passwords and personal data first.
+      description: Attach screenshots or the response body. Hide passwords and personal data first.
   - type: checkboxes
     id: data
     attributes:
       label: Test data check
       options:
         - label: Only fake team2-prefixed test data was used, and no password is visible.
+          required: true
+        - label: I checked the open issues and this defect is not a duplicate.
           required: true
