@@ -135,3 +135,5 @@ body:
           required: true
         - label: Only fake team2-prefixed test data was used, and no password is visible.
           required: true
+        - label: I checked the open issues and this defect is not a duplicate.
+          required: true
