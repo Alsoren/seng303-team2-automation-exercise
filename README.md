@@ -1,62 +1,41 @@
-# SENG303 Capstone — Team 2 — Automation Exercise
+# Phase 1 live-site checks (December 7, 2026)
 
-Software testing capstone for SENG303 (Fall 2026), Path A. We test the hosted practice store
-[Automation Exercise](https://automationexercise.com) through its web UI and its public REST API.
+Masked screenshots from the checks the team made on the live site while writing the Phase 1 test plan.
+They support the observations in the plan (Sections 2, 5, 6 and the risk register in Section 13).
 
-## Scope
+**These are not Phase 2 execution evidence.** Phase 2 results come from running the frozen
+Manual Suite v1.0; every failure there gets a new screenshot in its GitHub issue.
 
-Agreed with Team 8 on December 6, 2026. Team 2 tests:
+- Emails and passwords are masked. `non123@example.com` is an invented address that was never registered.
+- Test account names, addresses and card data are fake (`team2` prefix).
+- All screenshots were taken on December 7, 2026 (the re-verification run; the first observations were on December 5).
+- The footer screenshot was cropped on the right to remove an operating-system watermark; nothing else was edited.
 
-| Feature | In scope |
-| --- | --- |
-| F1 Registration and account details | Signup form, existing email, account details |
-| F2 Login and logout | Valid and invalid login, logout, guest Register/Login prompt |
-| F3 Checkout and payment | Everything after "Proceed To Checkout" |
-| API | API 7–14 (verifyLogin, createAccount, deleteAccount, updateAccount, getUserDetailByEmail) |
+## UI (`ui/`)
 
-Product search, cart operations and API 1–6 belong to Team 8.
-
-## Repository layout
-
-| Folder | Contents |
-| --- | --- |
-| `docs/` | Test plan (with version history), test design, test data, test summary report |
-| `test-cases/` | Frozen copies of the manual suite (Manual Suite v1.0, later v1.1 with a change list) and the final execution log |
-| `api/` | Postman collection for API 7–14 |
-| `automation/` | Playwright suite (after Phase 2) |
-| `evidence/` | Screenshots not attached to an issue (e.g. Dec 5 and Dec 7 checks) |
-
-The working copy of the test cases and the execution log is a shared spreadsheet (link shared with the team only).
-Manual Suite v1.0 is frozen with the git tag `manual-suite-v1.0` and is not changed after execution starts.
-
-## Defects
-
-Defects are tracked in [GitHub Issues](../../issues) with the **Defect report** form.
-
-- **Defect ID:** DEF + issue number (issue #7 is DEF-007). The Execution log uses this ID.
-- **Title:** one sentence that shows the effect on the user, e.g. "Order is placed when the card number is abcd".
-- **Labels:** one severity (`Critical`, `High`, `Average`, `Low`), one feature (`F1`, `F2`, `F3`, `API`) and one status.
-
-| Status | When |
-| --- | --- |
-| `New` | Set by the form when the issue is opened |
-| `Confirmed` | The case was re-run once and failed again, and another team member read the report and commented "Reviewed" |
-| `Rejected` | Duplicate, works as designed, or a mistake in the test. The reason is written in a comment |
-| `Closed` | Final state: the report is complete and kept as evidence (nobody fixes a third-party site) |
-
-## Rules for this public repository
-
-- Only fake test data. Test accounts use the `team2` prefix and are deleted after use.
-- No passwords, tokens or personal data in files, screenshots or issues.
-
-## Team
-
-| Component | Lead | Support |
+| File | What it shows | Plan reference |
 | --- | --- | --- |
-| Test leader | Ahmet Alp Keleş | — |
-| Test Plan | Yağız Yalçınöz | Ahmet Alp Keleş |
-| Manual Test Cases | Sıla Yıldız | İrem Ozan |
-| Automated Suite | Ahmet Alp Keleş | Yağız Yalçınöz |
-| API Suite | İrem Ozan | Bekir Kaan Çalışkan |
-| AI-Assisted Testing | Bekir Kaan Çalışkan | Rasül Hakan Fidan |
-| Report and Video | Rasül Hakan Fidan | Sıla Yıldız |
+| `2026-12-07_payment-invalid-card-data-entered.png` | Payment form filled with card number "abcd", CVC 12345, expiry 14 / 2020 | R1, Section 5 (F3 payment form) |
+| `2026-12-07_payment-order-placed-with-invalid-card.png` | "ORDER PLACED!" page after submitting that form | R1 |
+| `2026-12-07_signup-mobile-abdx-zipcode-21-chars.png` | Signup form with Mobile Number "abdx" and the 21-character Zipcode "abc123def456ghi789jkl" | R2, Section 5 (F1 EP, BVA) |
+| `2026-12-07_signup-account-created.png` | "ACCOUNT CREATED!" page after that signup | R2 |
+| `2026-12-07_checkout-addresses-show-invalid-data.png` | Checkout page: delivery and billing addresses both show "abdx" and the 21-character zipcode | R2, R6, Section 5 (F3 address review) |
+| `2026-12-07_signup-form-fields.png` | Signup form fields (title, date of birth, address, country, zipcode, mobile) | Section 3 (F1) |
+| `2026-12-07_signup-dob-february-offers-day-31.png` | Date-of-birth day list offers days up to 31 while February is selected | R9, Section 5 (F1 decision table) |
+| `2026-12-07_footer-no-version-number.png` | Footer shows only "Copyright © 2021", no version number | Section 2 (test items) |
+
+## API (`api/`)
+
+All Postman requests were sent as form-data to `https://automationexercise.com/api/verifyLogin`.
+
+| File | Request | Response | Plan reference |
+| --- | --- | --- | --- |
+| `2026-12-07_api07-verifylogin-valid.png` | POST, email + password of a team2 test account | HTTP 200, responseCode 200, "User exists!" | API 7 |
+| `2026-12-07_api08-verifylogin-missing-email.png` | POST, password only | HTTP 200, responseCode 400, "Bad request, email or password parameter is missing in POST request." | API 8, R3 |
+| `2026-12-07_api09-verifylogin-delete.png` | DELETE | HTTP 200, responseCode 405, "This request method is not supported." | API 9, R3 |
+| `2026-12-07_api09-response-headers.png` | Headers of the DELETE response above (same size, 856 B) | `Content-Type: text/html; charset=utf-8`, `Allow: POST, PUT, GET, OPTIONS, DELETE`, Date Mon, 07 Dec 2026 11:29:26 GMT | R3, Section 6 (header findings) |
+| `2026-12-07_api10-verifylogin-unknown-user.png` | POST, email `non123@example.com` + a password | HTTP 200, responseCode 404, "User not found!" | API 10, R3 |
+| `2026-12-07_api-list-page-api07-10.png` | The site's API list page, API 7–10 | Documented codes and messages | Section 3 (test oracle) |
+| `2026-12-07_api-list-page-api11-14.png` | The site's API list page, API 11–14 | Documented codes and messages | Section 3 (test oracle) |
+
+API 11–14 were checked only on the API list page in Phase 1; they are run for the first time in Phase 2.
