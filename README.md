@@ -20,20 +20,29 @@ Product search, cart operations and API 1–6 belong to Team 8.
 
 | Folder | Contents |
 | --- | --- |
-| `docs/` | Test plan and test summary report |
-| `test-cases/` | Manual test cases and the execution log |
+| `docs/` | Test plan (with version history), test design, test data, test summary report |
+| `test-cases/` | Frozen copies of the manual suite (Manual Suite v1.0, later v1.1 with a change list) and the final execution log |
 | `api/` | Postman collection for API 7–14 |
 | `automation/` | Playwright suite (after Phase 2) |
-| `evidence/` | Screenshots that support defect reports |
+| `evidence/` | Screenshots not attached to an issue (e.g. Dec 5 and Dec 7 checks) |
+
+The working copy of the test cases and the execution log is a shared spreadsheet (link shared with the team only).
+Manual Suite v1.0 is frozen with the git tag `manual-suite-v1.0` and is not changed after execution starts.
 
 ## Defects
 
-Defects are tracked in [GitHub Issues](../../issues) with the **Defect report** template.
-Every issue carries one label of each kind:
+Defects are tracked in [GitHub Issues](../../issues) with the **Defect report** form.
 
-- **Severity:** `Critical`, `High`, `Average`, `Low`
-- **Feature:** `F1`, `F2`, `F3`, `API`
-- **Status:** `reported`, `rejected`, `deferred`
+- **Defect ID:** DEF + issue number (issue #7 is DEF-007). The Execution log uses this ID.
+- **Title:** one sentence that shows the effect on the user, e.g. "Order is placed when the card number is abcd".
+- **Labels:** one severity (`Critical`, `High`, `Average`, `Low`), one feature (`F1`, `F2`, `F3`, `API`) and one status.
+
+| Status | When |
+| --- | --- |
+| `New` | Set by the form when the issue is opened |
+| `Confirmed` | The case was re-run once and failed again, and another team member read the report and commented "Reviewed" |
+| `Rejected` | Duplicate, works as designed, or a mistake in the test. The reason is written in a comment |
+| `Closed` | Final state: the report is complete and kept as evidence (nobody fixes a third-party site) |
 
 ## Rules for this public repository
 

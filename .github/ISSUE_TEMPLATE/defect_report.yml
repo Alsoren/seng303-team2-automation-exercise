@@ -1,8 +1,14 @@
 name: Defect report
-description: Report a defect found while testing Automation Exercise
-title: "[F?] Short summary of the defect"
-labels: ["reported"]
+description: Report a defect found while running a test case on Automation Exercise
+title: "Headline that shows the effect on the user"
+labels: ["New"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Defect ID** = DEF + this issue's number (issue #7 → DEF-007). Use that ID in the Execution log.
+        **Title** = one sentence, like a news headline, e.g. "Order is placed when the card number is abcd". Not "Checkout is broken".
+        After you submit, add one severity label and one feature label (the form cannot add them).
   - type: dropdown
     id: feature
     attributes:
@@ -21,20 +27,41 @@ body:
         - Low — cosmetic, barely noticeable
     validations:
       required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact on the user
+      description: In plain words, what goes wrong for the user.
+      placeholder: e.g. A user can place an order with an invalid card number.
+    validations:
+      required: true
   - type: input
     id: testcase
     attributes:
       label: Test case ID
-      placeholder: e.g. TC-F3-012
+      placeholder: e.g. TC-CHK-012
+    validations:
+      required: true
   - type: input
     id: risk
     attributes:
       label: Related risk
       placeholder: e.g. R1
   - type: textarea
+    id: preconditions
+    attributes:
+      label: Preconditions and input
+      description: Account state, data already in place, and the exact values entered. Write passwords as <team2 test password>.
+      placeholder: |
+        Logged in as a team2 test account; one item (Blue Top) in the cart.
+        Card number: abcd · CVC: 123 · MM: 12 · YYYY: 2027
+    validations:
+      required: true
+  - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
+      description: Numbered, no gaps, as few steps as possible (fewer than 7).
       placeholder: |
         1. Go to ...
         2. Enter ...
@@ -45,6 +72,7 @@ body:
     id: expected
     attributes:
       label: Expected result
+      description: The expected result written in the test case before execution.
     validations:
       required: true
   - type: textarea
@@ -54,11 +82,26 @@ body:
       description: For API cases, give the HTTP status, responseCode, message and, if relevant, the Content-Type and Allow headers.
     validations:
       required: true
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: Reproducibility
+      options: [Always, Sometimes, Once]
+    validations:
+      required: true
+  - type: input
+    id: attempts
+    attributes:
+      label: Attempts
+      description: How many times you ran it and how many times it failed.
+      placeholder: e.g. 2 of 2 (first run and one re-run)
+    validations:
+      required: true
   - type: input
     id: when
     attributes:
       label: Test date and time
-      placeholder: e.g. 2026-12-14 15:30 (Europe/Istanbul)
+      placeholder: e.g. 14.12.2026 15:30
     validations:
       required: true
   - type: input
@@ -69,14 +112,26 @@ body:
     validations:
       required: true
   - type: textarea
+    id: elsewhere
+    attributes:
+      label: Same problem elsewhere?
+      description: Other fields, pages or endpoints where you saw the same behaviour. Report it once here instead of opening duplicates.
+      placeholder: e.g. Also seen on API 7, 8 and 10.
+  - type: textarea
     id: evidence
     attributes:
       label: Evidence
-      description: Attach screenshots. Hide passwords and personal data first.
+      description: Attach a screenshot, the response body or a short video. Hide passwords and personal data first.
+    validations:
+      required: true
   - type: checkboxes
     id: data
     attributes:
-      label: Test data check
+      label: Before you submit
       options:
+        - label: I checked that the test case itself is correct (many failures are mistakes in the test).
+          required: true
+        - label: I checked the open issues and this defect is not a duplicate.
+          required: true
         - label: Only fake team2-prefixed test data was used, and no password is visible.
           required: true
