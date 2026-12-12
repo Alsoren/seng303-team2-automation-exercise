@@ -1,0 +1,82 @@
+name: Defect report
+description: Report a defect found while testing Automation Exercise
+title: "[F?] Short summary of the defect"
+labels: ["reported"]
+body:
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Feature
+      options: [F1 Registration and account details, F2 Login and logout, F3 Checkout and payment, API]
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity (Test Plan, Section 6)
+      options:
+        - Critical — core flow cannot be completed, no workaround
+        - High — core flow is wrong but a workaround exists
+        - Average — secondary function wrong, or wrong message shown
+        - Low — cosmetic, barely noticeable
+    validations:
+      required: true
+  - type: input
+    id: testcase
+    attributes:
+      label: Test case ID
+      placeholder: e.g. TC-F3-012
+  - type: input
+    id: risk
+    attributes:
+      label: Related risk
+      placeholder: e.g. R1
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Enter ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: For API cases, give the HTTP status, responseCode, message and, if relevant, the Content-Type and Allow headers.
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: Test date and time
+      placeholder: e.g. 2026-12-14 15:30 (Europe/Istanbul)
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser or API client, with version
+      placeholder: e.g. Chrome 131.0 on Windows 11 / Postman 11.2
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Attach screenshots. Hide passwords and personal data first.
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Test data check
+      options:
+        - label: Only fake team2-prefixed test data was used, and no password is visible.
+          required: true
