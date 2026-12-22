@@ -1,9 +1,8 @@
 import { test as base, expect, APIRequestContext } from '@playwright/test';
 import { requireEnv } from './config';
-import { buildUser, UserData } from './data';
+import { buildUser, uniqueEmail, UserData } from './data';
 import { createAccount, deleteAccount } from './api';
 
-/** Ad and tracking hosts that can cover the page or block clicks (risk R11). */
 const BLOCKED_HOSTS = [
   'googlesyndication.com',
   'doubleclick.net',
@@ -13,10 +12,9 @@ const BLOCKED_HOSTS = [
 ];
 
 export const test = base.extend<{
-  /** Page with ad requests blocked and the consent banner dismissed when it appears. */
   cleanPage: import('@playwright/test').Page;
-  /** Creates a disposable account through API 11 and deletes it (API 12) after the test. */
   disposableUser: UserData;
+  freshEmail: (tag: string) => string;
 }>({
   cleanPage: async ({ page }, use) => {
     await page.route('**/*', (route) => {
@@ -33,6 +31,24 @@ export const test = base.extend<{
     await use(page);
   },
 
+  freshEmail: async ({ playwright, baseURL }, use) => {
+    const used: string[] = [];
+    await use((tag: string) => {
+      const email = uniqueEmail(tag);
+      used.push(email);
+      return email;
+    });
+    const api: APIRequestContext = await playwright.request.newContext({ baseURL });
+    const password = requireEnv('TEAM2_TEST_PASSWORD');
+    const leftBehind: string[] = [];
+    for (const email of used) {
+      const res = await deleteAccount(api, email, password).catch(() => undefined);
+      if (res?.responseCode !== 200 && res?.responseCode !== 404) leftBehind.push(email);
+    }
+    await api.dispose();
+    expect(leftBehind, 'Test accounts not deleted, remove them by hand').toEqual([]);
+  },
+
   disposableUser: async ({ playwright, baseURL }, use) => {
     const api: APIRequestContext = await playwright.request.newContext({ baseURL });
     const password = requireEnv('TEAM2_TEST_PASSWORD');
@@ -40,9 +56,9 @@ export const test = base.extend<{
     const created = await createAccount(api, user);
     expect(created.responseCode, `API 11 failed: ${created.raw}`).toBe(201);
     await use(user);
-    // Cleanup: only the account this fixture created. T2-01..T2-07 are never touched.
-    await deleteAccount(api, user.email, user.password);
+    const removed = await deleteAccount(api, user.email, user.password);
     await api.dispose();
+    expect(removed.responseCode, `Test account ${user.email} not deleted: ${removed.raw}`).toBe(200);
   },
 });
 

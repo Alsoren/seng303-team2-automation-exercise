@@ -2,8 +2,6 @@ import { test, expect } from '../src/fixtures';
 import { hasEnv, requireEnv } from '../src/config';
 import { verifyLogin } from '../src/api';
 
-// Setup check for PW-1. These are not the 14 suite cases; they only prove that the
-// project, fixtures and helpers work before PW-2/PW-3 add the real scripts.
 
 test('home page loads', async ({ cleanPage }) => {
   await cleanPage.goto('/');

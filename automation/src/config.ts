@@ -3,7 +3,6 @@ dotenv.config();
 
 export const BASE_URL = process.env.BASE_URL ?? 'https://automationexercise.com';
 
-/** Reads a required environment variable; the shared password must never be hard-coded. */
 export function requireEnv(name: string): string {
   const v = process.env[name];
   if (!v) {
