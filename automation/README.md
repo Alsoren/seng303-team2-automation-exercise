@@ -1,0 +1,39 @@
+# Team 2 Automated Suite (Playwright)
+
+SENG303 Team 2, Automation Exercise (automationexercise.com). Automates 14 stable, high-priority cases
+from the frozen Manual Suite v1.0 (Test Plan v1.2, Section 5). Cases linked to open defects are expected
+to fail until the site is fixed; they stay as regression checks.
+
+## Setup
+```
+cd automation
+npm install
+npx playwright install chromium firefox
+cp .env.example .env   # then fill in the values locally
+```
+`.env` is git-ignored. **Never commit the shared test password** or paste it into issues, sheets or code.
+
+## Run
+```
+npm test                 # both browsers
+npm run test:chrome
+npm run test:firefox
+npm run report           # open the HTML report
+```
+Tests run serially (one worker): the site is a shared public demo and cases reuse team accounts.
+
+## Layout
+- `playwright.config.ts` – Chrome and Firefox projects, serial run, trace on retry, screenshot on failure.
+- `src/config.ts` – environment access (`requireEnv`).
+- `src/data.ts` – team2-prefixed unique emails, valid user and card data (fake data only).
+- `src/api.ts` – helpers for API 7, 11, 12, 13, 14. They read `responseCode` from the JSON body because the
+  site returns HTTP 200 for every response and labels JSON as `text/html` (defects #14, #15).
+- `src/fixtures.ts` – `cleanPage` (blocks ad hosts, dismisses consent banner) and `disposableUser`
+  (creates an account with API 11, deletes it with API 12 after the test).
+- `tests/` – `smoke.spec.ts` checks the setup; PW-2 adds F1/F2 specs, PW-3 adds F3 specs.
+
+## Rules
+- Only fake, `team2`-prefixed data. Accounts created by a test are deleted afterwards.
+- Accounts T2-01..T2-07 are never deleted or changed; tests that need to change one restore it.
+- Screenshots and reports must not show passwords or personal data.
+- Case IDs in test titles must match the frozen Manual Suite v1.0 (for example `TC-REG-001`).
