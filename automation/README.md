@@ -19,6 +19,8 @@ npm test                 # both browsers
 npm run test:chrome
 npm run test:firefox
 npm run report           # open the HTML report
+npm run test:report      # delivery run: suite cases only, no traces
+npm run check:report     # scan the report for the test password
 ```
 Tests run serially (one worker): the site is a shared public demo and cases reuse team accounts.
 
@@ -35,5 +37,6 @@ Tests run serially (one worker): the site is a shared public demo and cases reus
 ## Rules
 - Only fake, `team2`-prefixed data. Accounts created by a test are deleted afterwards.
 - Accounts T2-01..T2-07 are never deleted or changed; tests that need to change one restore it.
-- Screenshots and reports must not show passwords or personal data.
+- Screenshots and reports must not show passwords or personal data. Type passwords with `fillSecret`, not
+  `fill`. Share a report only if it comes from `test:report` and `check:report` prints OK.
 - Case IDs in test titles must match the frozen Manual Suite v1.0 (for example `TC-REG-001`).

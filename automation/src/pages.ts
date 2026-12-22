@@ -22,6 +22,17 @@ export interface SignupForm {
 }
 
 
+// fill() writes the typed value into the HTML report, so passwords are set directly on the field.
+export async function fillSecret(field: Locator, value: string): Promise<void> {
+  await expect(field).toBeEditable();
+  await field.evaluate((el, v) => {
+    (el as HTMLInputElement).value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }, value);
+}
+
+
 export async function openSignupLogin(page: Page): Promise<void> {
   await page.goto('/');
   await page.locator('a[href="/login"]').first().click();
@@ -39,7 +50,7 @@ export async function submitNewUserSignup(page: Page, name: string, email: strin
 export async function fillAccountForm(page: Page, f: SignupForm): Promise<void> {
   await expect(page.locator('[data-qa="password"]')).toBeVisible();
   await page.locator(f.title === 'Mr' ? '#id_gender1' : '#id_gender2').check();
-  await page.locator('[data-qa="password"]').fill(f.password);
+  await fillSecret(page.locator('[data-qa="password"]'), f.password);
   await page.locator('[data-qa="days"]').selectOption(f.day);
   await page.locator('[data-qa="months"]').selectOption({ label: f.month });
   await page.locator('[data-qa="years"]').selectOption(f.year);
@@ -63,7 +74,7 @@ export async function clickCreateAccount(page: Page): Promise<void> {
 
 export async function submitLogin(page: Page, email: string, password: string): Promise<void> {
   await page.locator('[data-qa="login-email"]').fill(email);
-  await page.locator('[data-qa="login-password"]').fill(password);
+  await fillSecret(page.locator('[data-qa="login-password"]'), password);
   await page.locator('[data-qa="login-button"]').click();
 }
 
