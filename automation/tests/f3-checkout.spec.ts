@@ -25,8 +25,12 @@ async function pay(page: Page, card: Readonly<typeof validCard>): Promise<void> 
   await page.locator('[data-qa="pay-button"]').click();
 }
 
-// Keep credentials and payment fields out of recorded browser artifacts.
-test.use({ trace: 'off', video: 'off', screenshot: 'off' });
+// Capture failure evidence while keeping traces and video disabled.
+test.use({
+  trace: 'off',
+  video: 'off',
+  screenshot: 'only-on-failure',
+});
 
 test.describe('F3 Checkout', () => {
   // A retry after a missing confirmation could submit a second order.
@@ -107,7 +111,7 @@ test.describe('F3 Checkout', () => {
       // A slow response is not proof of rejection. Wait for a concrete outcome.
       await expect.poll(async () => {
         if (page.url().startsWith(demoOrigin + '/payment_done/') ||
-            await page.locator('[data-qa="order-placed"]').isVisible()) {
+          await page.locator('[data-qa="order-placed"]').isVisible()) {
           return 'order placed';
         }
         if (await fieldShowsError(page, field, scenario.label)) return 'field error';
