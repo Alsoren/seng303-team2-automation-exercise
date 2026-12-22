@@ -21,8 +21,14 @@ test('API helper parses responseCode even though HTTP status is 200 (defects #14
   expect(bad.responseCode).toBe(404);
 });
 
-test('disposable account fixture creates and removes an account', async ({ disposableUser, request }) => {
-  test.skip(!hasEnv('TEAM2_TEST_PASSWORD'), 'Set TEAM2_TEST_PASSWORD in .env');
-  const res = await verifyLogin(request, disposableUser.email, disposableUser.password);
-  expect(res.responseCode).toBe(200);
+test.describe('disposable account', () => {
+  // Skip in beforeEach: it runs before the disposableUser fixture, which needs the password.
+  test.beforeEach(() => {
+    test.skip(!hasEnv('TEAM2_TEST_PASSWORD'), 'Set TEAM2_TEST_PASSWORD in .env');
+  });
+
+  test('disposable account fixture creates and removes an account', async ({ disposableUser, request }) => {
+    const res = await verifyLogin(request, disposableUser.email, disposableUser.password);
+    expect(res.responseCode).toBe(200);
+  });
 });
