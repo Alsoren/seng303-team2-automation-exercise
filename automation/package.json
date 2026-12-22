@@ -1,0 +1,19 @@
+{
+  "name": "seng303-team2-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Team 2 Playwright suite for Automation Exercise (SENG303 final submission)",
+  "scripts": {
+    "test": "playwright test",
+    "test:chrome": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^16.4.5",
+    "typescript": "^5.6.0"
+  }
+}

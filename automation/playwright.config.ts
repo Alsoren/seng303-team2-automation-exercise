@@ -1,0 +1,27 @@
+import { defineConfig, devices } from '@playwright/test';
+import * as dotenv from 'dotenv';
+
+dotenv.config();
+
+export default defineConfig({
+  testDir: './tests',
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+  // The site is a shared public demo (risk R12/R13) and tests reuse team accounts:
+  // run serially to avoid interference between parallel checkouts.
+  fullyParallel: false,
+  workers: 1,
+  retries: 1,
+  reporter: [['list'], ['html', { open: 'never' }]],
+  use: {
+    baseURL: process.env.BASE_URL ?? 'https://automationexercise.com',
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+    video: 'off',
+    navigationTimeout: 30_000,
+  },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+  ],
+});
