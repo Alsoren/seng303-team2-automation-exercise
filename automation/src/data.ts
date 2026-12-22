@@ -22,14 +22,12 @@ export interface UserData {
 
 let counter = 0;
 
-/** Unique, fake, team2-prefixed email (Team 8 agreement: team2-prefixed accounts only). */
 export function uniqueEmail(tag = 'pw'): string {
   counter += 1;
   const stamp = `${Date.now()}${counter}`;
   return `${EMAIL_PREFIX}.${tag}.${stamp}@example.com`;
 }
 
-/** Valid fake user for registration (UI) or API 11. Digits-only mobile and zipcode are the valid class. */
 export function buildUser(password: string, overrides: Partial<UserData> = {}): UserData {
   const email = overrides.email ?? uniqueEmail('reg');
   return {
@@ -54,7 +52,6 @@ export function buildUser(password: string, overrides: Partial<UserData> = {}): 
   };
 }
 
-/** Valid payment data (public Visa test number). Expiry must stay in the future. */
 export const validCard = {
   nameOnCard: 'Team2 Tester',
   number: '4111111111111111',
@@ -62,3 +59,31 @@ export const validCard = {
   expiryMonth: '06',
   expiryYear: '2027',
 };
+
+
+export function regCaseInput(
+  password: string,
+  email: string,
+  overrides: Partial<{ zipcode: string; mobile: string }> = {},
+) {
+  return {
+    title: 'Mr' as const,
+    name: 'Team2 Reg',
+    email,
+    password,
+    day: '10',
+    month: 'January',
+    year: '2001',
+    firstName: 'Tester01',
+    lastName: 'Team2',
+    company: 'Team2 QA',
+    address1: '101 Test Street',
+    address2: 'Apt 1',
+    country: 'United States',
+    state: 'Texas',
+    city: 'Austin',
+    zipcode: '73301',
+    mobile: '5125550101',
+    ...overrides,
+  };
+}

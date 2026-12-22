@@ -8,7 +8,7 @@ to fail until the site is fixed; they stay as regression checks.
 ```
 cd automation
 npm install
-npx playwright install chromium firefox
+npx playwright install firefox   # the chrome project uses the Google Chrome installed on your computer
 cp .env.example .env   # then fill in the values locally
 ```
 `.env` is git-ignored. **Never commit the shared test password** or paste it into issues, sheets or code.
