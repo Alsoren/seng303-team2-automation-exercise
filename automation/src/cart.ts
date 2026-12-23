@@ -20,8 +20,15 @@ export async function prepareCart(page: Page): Promise<void> {
     await page.goto('/product_details/1', { waitUntil: 'domcontentloaded' });
     const product = page.locator('.product-information');
     await expect(product.locator('h2')).toHaveText('Blue Top');
-    await product.getByRole('button', { name: /add to cart/i }).click();
+    // The View Cart window opens only if this request succeeds, so check it and report the real cause.
+    const [added] = await Promise.all([
+      page.waitForResponse((r) => new URL(r.url()).pathname === '/add_to_cart/1', { timeout: 30_000 }),
+      product.getByRole('button', { name: /add to cart/i }).click(),
+    ]);
+    expect(added.status(), 'The site did not accept the add to cart request').toBe(200);
     await page.locator('#cartModal a[href="/view_cart"]').click();
   }
   await expectSingleBlueTop(page);
+  // Proceed To Checkout works through page scripts. A click before they load does nothing.
+  await page.waitForLoadState('domcontentloaded');
 }
