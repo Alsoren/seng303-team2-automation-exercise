@@ -79,4 +79,4 @@ team2.bekir1 is a team account and was kept. One screenshot contains a real-doma
 
 ## Evidence
 
-Screenshots are in `evidence/ai-3/`, named by run number and case ID, for example `13_CLN-F1-003_4.png` for the fourth address of run 13. Extra runs start with X and cleanup screens with C. Passwords are not visible in any screenshot.
+Screenshots are in `evidence/`, named by run number and case ID, for example `13_CLN-F1-003_4.png` for the fourth address of run 13. Extra runs start with X and cleanup screens with C. Passwords are not visible in any screenshot.
