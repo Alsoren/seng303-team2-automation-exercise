@@ -94,3 +94,14 @@ The assistant applied the approved prompt in the existing conversation after che
 
 **A1** assumes the project requires calendar-valid payment months and that the mock card is otherwise accepted. Confirm the rule with the reviewer.  
 **A2** assumes the response exposes name and address1. If fields are unavailable, record that limitation and compare only documented identifiers.
+
+## Clean run (independence check)
+
+Requested in the PR #47 review. Recorded on 23 December 2026 by Bekir Kaan Çalışkan.
+
+- **Setup:** OpenAI ChatGPT, new temporary chat in non-personalized mode, so saved memory and earlier chats were not used. The temporary chat ran GPT-6.2; the model could not be changed there.
+- **Prompt:** the approved prompt above, sent unchanged with nothing before or after it.
+- **Output:** saved exactly as given in [AI-1-clean-run.txt](AI-1-clean-run.txt). It contains 31 test cases (6 F1, 6 F2, 5 F3 and 14 API). Its own summary table states 32.
+- **Discarded attempt:** an earlier rerun in an ordinary new chat was discarded because memory was still on.
+
+The 20 cases above remain the generated set executed in AI-3. The clean run is used only for the independence check in [AI-2](AI-2.md).
