@@ -118,4 +118,4 @@ As requested in the review, the 17 clean-run cases that match none of the origin
 
 For AI-F1-04, AI-API-11 and AI-API-13, verify which profile fields API 14 returns. If a required field is unavailable, record that assertion as unverified and document any change separately. Do not infer a storage defect from an omitted response field alone.
 
-Keep the original AI-1 and frozen workbook unchanged. Record observations and evidence in AI-3. The proposed classifications remain open to peer review.
+Keep the original AI-1 and frozen workbook unchanged. Record observations and evidence in AI-3. The test lead confirmed the classifications in the PR #47 review.
