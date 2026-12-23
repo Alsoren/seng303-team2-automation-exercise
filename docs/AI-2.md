@@ -3,7 +3,7 @@
 SENG303 · Team 2 · Automation Exercise · 22 December 2026  
 Prepared by Bekir Kaan Çalışkan with OpenAI ChatGPT (GPT-6) · Classifications checked by the test lead in PR #47
 
-**Three of 20 proposals introduce a new test objective.** Eight extend existing checks and nine repeat coverage. No proposal was clearly invalid at design review. All 20 remain **Not Run**. These counts measure proposals, not defects or a percentage increase in product coverage. One of the three, AI-F3-02, is new only relative to Manual Suite v1.0: the team had already proposed the same check in [AI-Idea-Check](AI-Idea-Check.md).
+**Three of 20 proposals introduce a new test objective.** Eight extend existing checks and nine repeat coverage. No proposal was clearly invalid at design review. None of the 20 had been run when this comparison was made; execution results are recorded in AI-3. These counts measure proposals, not defects or a percentage increase in product coverage. One of the three, AI-F3-02, is new only relative to Manual Suite v1.0: the team had already proposed the same check in [AI-Idea-Check](AI-Idea-Check.md).
 
 ## How the comparison was made
 
@@ -89,7 +89,7 @@ As requested in the review, the 17 clean-run cases that match none of the origin
 |---|---|---|---|
 | AI-F2-01 | Duplicate | TC-LOGIN-004, TC-API-001 | The manual login already depends on successful API registration and checks the displayed account. The AI makes setup explicit. |
 | AI-F2-02 | Partial overlap | TC-LOGIN-002, TC-LOGIN-001 | The manual cases test each outcome separately. The AI checks whether the same login form recovers after a failed attempt. |
-| AI-F2-03 | New coverage | TC-LOGIN-005 | The manual case checks a guest prompt in the current tab. The AI checks another already open tab after logout and refresh in the same browser profile. The exploratory charter EXP-F2 already lists "logging out in one tab while another tab shows the cart" as an idea, so this is new only relative to the scripted cases. |
+| AI-F2-03 | New coverage | TC-LOGIN-005 | The manual case checks a guest prompt in the current tab. The AI checks another already open tab after logout and refresh in the same browser profile. Sıla Yıldız already tried this in the EXP-F2 exploratory session on 16 December 2026: after logging out in one tab, opening /view_cart in a second tab showed Signup / Login (session notes in the Exploratory sheet of the Phase 2 workbook). The proposal is therefore new only relative to the scripted cases. |
 | AI-F2-04 | Duplicate | TC-LOGIN-006, TC-LOGIN-007 | The two manual cases already cover both the guest prompt and its link to Signup / Login. |
 
 ## Checkout and payment
