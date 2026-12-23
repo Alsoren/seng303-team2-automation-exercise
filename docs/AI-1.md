@@ -104,7 +104,7 @@ Requested in the PR #47 review. Recorded on 23 December 2026 by Bekir Kaan Ã‡alÄ
 - **Output:** saved exactly as given in [AI-1-clean-run.txt](AI-1-clean-run.txt). It contains 31 test cases (6 F1, 6 F2, 5 F3 and 14 API). Its own summary table states 32.
 - **Discarded attempt:** on 23 December 2026, around 17:30, a first rerun in an ordinary new chat returned 75 cases. It was not used because ChatGPT memory was still on, so that chat was not clean.
 
-The 20 cases above remain the original generated set. AI-3 executes the 11 that are not duplicates and the four new clean-run cases, 15 in total (see AI-2). [AI-2](AI-2.md) compares the clean run with them and with Manual Suite v1.0. Clean-run cases that turn out to be new are executed in AI-3 under the prefix CR- (for example CR-F1-003 for the clean run's TC-F1-003).
+The 20 cases above remain the original generated set. AI-3 executes the 11 that are not duplicates and the four new clean-run cases, 15 in total (see AI-2). [AI-2](AI-2.md) compares the clean run with them and with Manual Suite v1.0. Clean-run cases that turn out to be new are executed in AI-3 under the prefix CLN- (for example CLN-F1-003 for the clean run's TC-F1-003). CLN- is used instead of CR- because CR-01 and CR-02 are already change-request IDs in the Change list v1.1 sheet.
 
 ### Clean-run output (verbatim)
 

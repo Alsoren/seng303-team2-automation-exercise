@@ -66,7 +66,7 @@ As requested in the review, the 17 clean-run cases that match none of the origin
 | TC-API-014-002 | Unknown email in API 14 | Duplicate | TC-API-005 | Same 404 case. |
 | TC-API-014-003 | API 14 without the email key | **New coverage** | TC-API-005 | No manual case omits the query parameter. |
 
-**Result:** 12 duplicates, 1 partial overlap and 4 new coverage. The four new cases are executed in AI-3 as CR-F1-003, CR-F2-005, CR-API-012-002 and CR-API-014-003. AI-3 therefore executes 15 cases: the 11 original proposals that are not duplicates and these 4. The 9 duplicates are not executed again. AI-F1-01 and AI-F2-04 were already run before this decision and are reported as extra runs.
+**Result:** 12 duplicates, 1 partial overlap and 4 new coverage. The four new cases are executed in AI-3 as CLN-F1-003, CLN-F2-005, CLN-API-012-002 and CLN-API-014-003. AI-3 therefore executes 15 cases: the 11 original proposals that are not duplicates and these 4. The 9 duplicates are not executed again. AI-F1-01 and AI-F2-04 were already run before this decision and are reported as extra runs.
 
 ## What to validate first in AI-3
 
