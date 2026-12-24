@@ -57,7 +57,7 @@ Times are read from the clock visible in each run's screenshot. A dash means no 
 
 The signup email field relies on the browser's built-in email check. That check allows an address without a dot in the domain, such as `alex@example`, because such addresses are syntactically allowed. The site adds no stricter check, so it starts a registration for an address that cannot exist on the public internet. The clean run listed this address as invalid and expected registration not to proceed, so the result is a Fail against the expected result written before execution.
 
-Whether this is raised as a defect (DEF-ID in GitHub Issues) or kept as an AI-found observation is for the test lead to decide. A defect report would need the decision of whether the requirement is "reject addresses without a domain extension".
+Test lead decision (24 December 2026): kept as an AI-found observation, not a defect. The address is syntactically valid, no documented rule forbids it, and account creation was not completed. The result stays Fail against the expected result written before execution.
 
 ## Other observations
 
@@ -75,8 +75,8 @@ Whether this is raised as a defect (DEF-ID in GitHub Issues) or kept as an AI-fo
 | team2.forest.1@example.com | AI-API-11 | UI Delete Account, 2026-12-24 01:42 |
 | team2.bekir3@example.com | AI-F1-01 | **Not deleted.** The password was not recorded and sign-in failed, so the account cannot be deleted. It holds only fictional data. |
 
-team2.bekir1 is a team account and was kept. One screenshot contains a real-domain address (team2.bekir2@gmail.com); it is masked in the evidence.
+team2.bekir1 is a team account and was kept. Two screenshots of AI-API-14 showed a real-domain address; it is masked in both.
 
 ## Evidence
 
-Screenshots are in `evidence/`, named by run number and case ID, for example `13_CLN-F1-003_4.png` for the fourth address of run 13. Extra runs start with X and cleanup screens with C. Passwords are not visible in any screenshot.
+Screenshots are in `evidence/final/ai/`, named by run number and case ID, for example `13_CLN-F1-003_4.png` for the fourth address of run 13. Extra runs start with X and cleanup screens with C. Passwords are not visible in any screenshot.
