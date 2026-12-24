@@ -20,7 +20,7 @@ The one failure is **CLN-F1-003**: the signup form accepts `alex@example`, an ad
 - The expected result of each case is the one AI-1 or the clean run wrote before execution. No expected result was changed after a run.
 - Where a case referred to fixture values that did not fit the accounts used (for example "Unit 4" when the account's second address line was "Unit 7"), the account's own value was used. Each adaptation is listed in the notes.
 - Each failed case was re-run once, as required by the Test Plan.
-- Only fictional data and team2-prefixed `@example.com` accounts were created. Passwords are kept out of this file and out of the screenshots.
+- Only fictional data was used. The accounts created in the recorded runs are team2-prefixed `@example.com` addresses. Passwords are kept out of this file and out of the screenshots.
 - API results show the HTTP status and the JSON `responseCode` separately. The site returns HTTP 200 for every response; the outcome is in `responseCode`.
 
 ## Execution record
@@ -75,7 +75,7 @@ Test lead decision (24 December 2026): kept as an AI-found observation, not a de
 | team2.forest.1@example.com | AI-API-11 | UI Delete Account, 2026-12-24 01:42 |
 | team2.bekir3@example.com | AI-F1-01 | **Not deleted.** The password was not recorded and sign-in failed, so the account cannot be deleted. It holds only fictional data. |
 
-team2.bekir1 is a team account and was kept. Two screenshots of AI-API-14 showed a real-domain address; it is masked in both.
+team2.bekir1 is a team account and was kept. User A in AI-API-14 was a test account with a real-domain address, created outside the recorded runs. Its creation time was not recorded; the account id suggests 23 December 2026. The address is masked in both screenshots. The account could not be deleted because its password was not recorded. It holds only fictional data.
 
 ## Evidence
 
