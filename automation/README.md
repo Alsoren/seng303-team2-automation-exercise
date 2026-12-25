@@ -1,8 +1,9 @@
 # Team 2 Automated Suite (Playwright)
 
-SENG303 Team 2, Automation Exercise (automationexercise.com). Automates 14 stable, high-priority cases
-from the frozen Manual Suite v1.0 (Test Plan v1.2, Section 5). Cases linked to open defects are expected
-to fail until the site is fixed; they stay as regression checks.
+SENG303 Team 2, Automation Exercise (automationexercise.com). Automates 22 High-priority cases from the
+frozen Manual Suite v1.0: the 14 selected in Test Plan v1.2 (Section 5) and eight more payment cases for
+risk R1 (TC-CHK-004, 008, 009, 014, 016, 018, 031, 032). Cases linked to open defects are expected to
+fail until the site is fixed; they stay as regression checks. Expected per browser: 8 passed, 14 failed.
 
 ## Setup
 ```
