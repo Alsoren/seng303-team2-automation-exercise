@@ -2,22 +2,24 @@
 
 ## Run details
 - Date: 2026-12-25
-- Tool: Postman
+- Tool: - Tool: Postman 12.42.3
+- Run time: 15:33:54
+- Run duration: 12.594 seconds
 - Environment: Team 2 – local
 - Iterations: 1
 - Assertions: 39
-- Passed: 35
-- Failed: 4
+- Passed: 33
+- Failed: 6
 - Errors: 0
-
+  
 ## Findings
-- TC-API-003: Account creation returned 201 with letters in the mobile number.
-- TC-API-007: The Allow header included DELETE.
-- TC-API-009: The API returned responseCode 200 when the city was missing.
-- TC-API-012: Account creation returned 201 with letters in the zipcode.
+- TC-API-003 (DEF-007, #7): Account creation returned 201 with letters in the mobile number.
+- TC-API-007 (DEF-016, #16): The Allow header included DELETE.
+- TC-API-009 (DEF-006, #6): The API returned responseCode 200 when the city was missing.
+- TC-API-012 (DEF-008, #8): Account creation returned 201 with letters in the zipcode.
 
 ## Helper checks
-H1 and H3 returned responseCode 200. Both checks passed after their assertions were corrected.
+H1 and H3 failed because the accounts were created (DEF-007, DEF-008).
 
 ## Evidence
 - evidence/final/api/E5_runner_summary.png
