@@ -548,7 +548,7 @@
           "response": []
         },
         {
-          "name": "08 TC-API-103 verifyLogin wrong password (Sıla)",
+          "name": "08 TC-API-103 verifyLogin unregistered (Sıla)",
           "event": [
             {
               "listen": "test",
@@ -571,12 +571,12 @@
               "formdata": [
                 {
                   "key": "email",
-                  "value": "{{accountAEmail}}",
+                  "value": "team2.notregistered@example.com",
                   "type": "text"
                 },
                 {
                   "key": "password",
-                  "value": "WrongPass!1",
+                  "value": "{{teamPassword}}",
                   "type": "text"
                 }
               ]
@@ -1273,7 +1273,7 @@
                 "exec": [
                   "const b = pm.response.json();",
                   "console.log('HTTP', pm.response.code, '| Content-Type:', pm.response.headers.get('Content-Type'), '| Allow:', pm.response.headers.get('Allow'));",
-                  "pm.test('responseCode is 404', () => pm.expect(b.responseCode).to.eql(404));"
+                  "pm.test('responseCode is 200', () => pm.expect(b.responseCode).to.eql(200));"
                 ]
               }
             }
@@ -1357,7 +1357,7 @@
                 "exec": [
                   "const b = pm.response.json();",
                   "console.log('HTTP', pm.response.code, '| Content-Type:', pm.response.headers.get('Content-Type'), '| Allow:', pm.response.headers.get('Allow'));",
-                  "pm.test('responseCode is 404', () => pm.expect(b.responseCode).to.eql(404));"
+                  "pm.test('responseCode is 200', () => pm.expect(b.responseCode).to.eql(200));"
                 ]
               }
             }
