@@ -3,7 +3,7 @@
 This folder collects all test execution evidence produced during the **Final Delivery** phase (December 23–30, 2026) for SENG303 Team 2. Phase 2 evidence remains untouched in `evidence/phase2/`.
 
 ## Folder Structure
-- `playwright/` — Sanitized HTML test report (`PW-5`, 28 results across Chrome and Firefox: 14 cases × 2 browsers, no setup tests or traces).
+- `playwright/` — Sanitized HTML test report (`PW-5`, 44 results across Chrome and Firefox: 22 cases × 2 browsers, no setup tests or traces).
 - `api/` — Sanitized Postman collection run report and summary screenshots (`E5`).
 - `ai/` — AI-generated test case execution screenshots and raw evidence (`AI-3`).
 - `manual/` — Screenshots for optional final manual runs (e.g., `E13`: `TC-REG-022`, `TC-REG-023`) and exploratory evidence if needed.
