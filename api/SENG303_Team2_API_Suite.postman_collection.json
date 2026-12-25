@@ -576,7 +576,7 @@
                 },
                 {
                   "key": "password",
-                  "value": "WrongPass!1",
+                  "value": "{{teamPassword}}",
                   "type": "text"
                 }
               ]
@@ -1535,7 +1535,7 @@
                 },
                 {
                   "key": "mobile_number",
-                  "value": "2145550102",
+                  "value": "5125550102",
                   "type": "text"
                 }
               ]
@@ -1678,17 +1678,6 @@
           "response": []
         }
       ]
-    },
-    {
-      "name": "New Request",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": ""
-        }
-      },
-      "response": []
     }
   ],
   "variable": [
