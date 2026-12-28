@@ -20,19 +20,20 @@ Product search, cart operations and API 1–6 belong to Team 8.
 
 | Folder | Contents |
 | --- | --- |
-| `docs/` | Test plan (with version history), test design, test data, test summary report |
-| `test-cases/` | Frozen copies of the manual suite (Manual Suite v1.0, later v1.1 with a change list) and the final execution log |
-| `api/` | Postman collection for API 7–14 |
-| `automation/` | Playwright suite (after Phase 2) |
-| `evidence/` | Screenshots not attached to an issue (e.g. Dec 5 and Dec 7 checks) |
+| `docs/` | Test plan (v1.2, with version history), test design (original and v1.1), test data, Phase 2 test summary report, AI-assisted testing documents (AI-1 to AI-3) |
+| `test-cases/` | Frozen Manual Suite v1.0 (`manual-suite-v1.0` tag), updated Manual Suite v1.1 (`CR-01`, `CR-02` change list), and `Phase2_Test_Cases_and_Execution_Log_Final.xlsx` |
+| `api/` | Postman collection, environment template and run report for API 7–14 |
+| `automation/` | Playwright suite (22 cases). Delivery report: `evidence/final/playwright` |
+| `evidence/` | `phase1-checks/` (checks before Phase 2), `phase2/` (Phase 2 runs and exploratory sessions), `final/` (Playwright report, API run, AI cases, manual runs 121–123) |
 
 The working copy of the test cases and the execution log is a shared spreadsheet (link shared with the team only).
-Manual Suite v1.0 is frozen with the git tag `manual-suite-v1.0` and is not changed after execution starts.
+Manual Suite v1.0 is frozen with the git tag `manual-suite-v1.0` and is not changed after execution starts. Accepted change requests (`CR-01` and `CR-02`) are recorded in Manual Suite v1.1.
 
 ## Defects
 
 Defects are tracked in [GitHub Issues](../../issues) with the **Defect report** form.
 
+- **Phase 2 & Final Totals:** 19 issues total — 18 from Phase 2 (`#6–#23`: 17 Confirmed, 1 Rejected) and 1 post-Phase 2 exploratory defect (`#50` / `DEF-050`, Confirmed, Average, F1/R2).
 - **Defect ID:** DEF + issue number (issue #7 is DEF-007). The Execution log uses this ID.
 - **Title:** one sentence that shows the effect on the user, e.g. "Order is placed when the card number is abcd".
 - **Labels:** one severity (`Critical`, `High`, `Average`, `Low`), one feature (`F1`, `F2`, `F3`, `API`) and one status.
