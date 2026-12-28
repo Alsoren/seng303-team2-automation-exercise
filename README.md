@@ -20,11 +20,11 @@ Product search, cart operations and API 1–6 belong to Team 8.
 
 | Folder | Contents |
 | --- | --- |
-| `docs/` | Test plan (v1.2, with version history), test design (v1.1), test data, Phase 2 test summary report (`Test_Summary_Report_Phase2_Team2.pdf`), and final report |
+| `docs/` | Test plan (v1.2, with version history), test design (original and v1.1), test data, Phase 2 test summary report, AI-assisted testing documents (AI-1 to AI-3) |
 | `test-cases/` | Frozen Manual Suite v1.0 (`manual-suite-v1.0` tag), updated Manual Suite v1.1 (`CR-01`, `CR-02` change list), and `Phase2_Test_Cases_and_Execution_Log_Final.xlsx` |
-| `api/` | Postman collection and environment for API 7–14 |
-| `automation/` | Playwright automated suite and execution documentation (`PW-5` HTML report link to be finalized) |
-| `evidence/` | `evidence/phase2/` (Phase 2 run screenshots) and `evidence/final/` (final manual runs 121–123 and post-Phase 2 verification evidence) |
+| `api/` | Postman collection, environment template and run report for API 7–14 |
+| `automation/` | Playwright suite (22 cases). Delivery report: `evidence/final/playwright` |
+| `evidence/` | `phase1-checks/` (checks before Phase 2), `phase2/` (Phase 2 runs and exploratory sessions), `final/` (Playwright report, API run, AI cases, manual runs 121–123) |
 
 The working copy of the test cases and the execution log is a shared spreadsheet (link shared with the team only).
 Manual Suite v1.0 is frozen with the git tag `manual-suite-v1.0` and is not changed after execution starts. Accepted change requests (`CR-01` and `CR-02`) are recorded in Manual Suite v1.1.
