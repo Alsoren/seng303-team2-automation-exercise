@@ -36,8 +36,7 @@ Tests run serially (one worker): the site is a shared public demo and cases reus
 - `tests/` – `smoke.spec.ts` checks the setup, plus the automated F1, F2, and F3 specs covering all 22 selected cases.
 
 ## Reports & Evidence
-- The delivery HTML report (generated via `npm run test:report` and verified with `npm run check:report`) is stored under `evidence/final/` (`PW-5` output to be linked after final run).
-  
+- The delivery HTML report (generated with `npm run test:report`, checked with `npm run check:report`) is in `evidence/final/playwright`: 44 results, 16 passed and 28 failed. The README there explains the one result affected by site overload.  
 ## Rules
 - Only fake, `team2`-prefixed data. Accounts created by a test are deleted afterwards.
 - Accounts T2-01..T2-07 are never deleted or changed; tests that need to change one restore it.
