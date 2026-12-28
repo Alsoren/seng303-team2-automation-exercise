@@ -33,8 +33,11 @@ Tests run serially (one worker): the site is a shared public demo and cases reus
   site returns HTTP 200 for every response and labels JSON as `text/html` (defects #14, #15).
 - `src/fixtures.ts` – `cleanPage` (blocks ad hosts, dismisses consent banner) and `disposableUser`
   (creates an account with API 11, deletes it with API 12 after the test).
-- `tests/` – `smoke.spec.ts` checks the setup; PW-2 adds F1/F2 specs, PW-3 adds F3 specs.
+- `tests/` – `smoke.spec.ts` checks the setup, plus the automated F1, F2, and F3 specs covering all 22 selected cases.
 
+## Reports & Evidence
+- The delivery HTML report (generated via `npm run test:report` and verified with `npm run check:report`) is stored under `evidence/final/` (`PW-5` output to be linked after final run).
+  
 ## Rules
 - Only fake, `team2`-prefixed data. Accounts created by a test are deleted afterwards.
 - Accounts T2-01..T2-07 are never deleted or changed; tests that need to change one restore it.
