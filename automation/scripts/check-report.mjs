@@ -1,4 +1,6 @@
-// Scans a Playwright HTML report for the shared test password. It never prints the password.
+// Scans a Playwright HTML report for the shared team password. It never prints the password.
+// The tests use their own throwaway accounts, so this is only a safety net for team members who still have
+// TEAM2_TEST_PASSWORD in .env. Without it there is nothing secret to look for.
 import 'dotenv/config';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,8 +14,11 @@ function stop(message) {
   process.exit(1);
 }
 
-if (!secret) stop('TEAM2_TEST_PASSWORD is missing in .env');
 if (!existsSync(join(folder, 'index.html'))) stop(`No report found in ${folder}. Run the tests first.`);
+if (!secret) {
+  console.log('OK: no shared password is set on this computer, and the tests do not use one.');
+  process.exit(0);
+}
 
 // The password can appear as plain text or encoded for a URL, a form, JSON or HTML.
 const html = secret

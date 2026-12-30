@@ -1,15 +1,9 @@
 import { test, expect } from '../src/fixtures';
 import { updateAccount } from '../src/api';
-import { hasEnv } from '../src/config';
 import { updatedDetails } from '../src/data';
 
 // Risk R6 (CAT II): the checkout page shows wrong or stale account data after an update.
 test.describe('F3 Checkout with API 13', () => {
-  // Skip in beforeEach: it runs before the disposableUser fixture, which needs the password.
-  test.beforeEach(() => {
-    test.skip(!hasEnv('TEAM2_TEST_PASSWORD'), 'Set TEAM2_TEST_PASSWORD in .env');
-  });
-
   test('TC-CHK-021 [R6] Address updated through API 13 appears on the checkout page', async ({
     cleanPage: page,
     homePage,

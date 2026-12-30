@@ -68,26 +68,27 @@ export function uniqueEmail(tag = 'pw'): string {
   return `${EMAIL_PREFIX}.${tag}.${stamp}@example.com`;
 }
 
+/** Same data as account T2-01 in Test Data v1.1, so the expected results of the frozen cases stay the same. */
 export function buildUser(password: string, overrides: Partial<UserData> = {}): UserData {
-  const email = overrides.email ?? uniqueEmail('reg');
+  const email = overrides.email ?? uniqueEmail('user');
   return {
-    name: 'Team2 Tester',
+    name: 'Team2 Tester01',
     email,
     password,
     title: 'Mr',
-    birth_date: '15',
-    birth_month: 'June',
-    birth_year: '1990',
-    firstname: 'Team2',
-    lastname: 'Tester',
-    company: 'Team2 Test Co',
-    address1: '1 Test Street',
-    address2: 'Block 2',
-    country: 'Canada',
-    zipcode: '12345',
-    state: 'Test State',
-    city: 'Test City',
-    mobile_number: '5551234567',
+    birth_date: '10',
+    birth_month: 'January',
+    birth_year: '2001',
+    firstname: 'Tester01',
+    lastname: 'Team2',
+    company: 'Team2 QA',
+    address1: '101 Test Street',
+    address2: 'Apt 1',
+    country: 'United States',
+    zipcode: '73301',
+    state: 'Texas',
+    city: 'Austin',
+    mobile_number: '5125550101',
     ...overrides,
   };
 }

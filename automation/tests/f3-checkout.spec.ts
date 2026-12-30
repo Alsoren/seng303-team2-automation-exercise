@@ -1,5 +1,5 @@
 import { test, expect } from '../src/fixtures';
-import { DEMO_ORIGIN, hasEnv, requireEnv } from '../src/config';
+import { DEMO_ORIGIN } from '../src/config';
 import { invalidPayments, validCard } from '../src/data';
 
 // Capture failure evidence while keeping traces and video disabled.
@@ -14,8 +14,15 @@ test.describe('F3 Checkout', () => {
   // A retry after a missing confirmation could submit a second order.
   test.describe.configure({ retries: 0 });
 
-  test.beforeEach(async ({ cleanPage: page, baseURL, homePage, loginPage, cartPage, checkoutPage }) => {
-    test.skip(!hasEnv('T2_01_EMAIL', 'TEAM2_TEST_PASSWORD'), 'Set the T2-01 credentials in .env');
+  test.beforeEach(async ({
+    cleanPage: page,
+    baseURL,
+    homePage,
+    loginPage,
+    cartPage,
+    checkoutPage,
+    disposableUser,
+  }) => {
     if (!baseURL || new URL(baseURL).origin !== DEMO_ORIGIN) {
       throw new Error('Checkout requires the Automation Exercise demo site.');
     }
@@ -24,10 +31,10 @@ test.describe('F3 Checkout', () => {
     await expect(page).toHaveURL(DEMO_ORIGIN + '/login');
     await loginPage.expectFormPostsToSite();
     try {
-      await loginPage.login(requireEnv('T2_01_EMAIL'), requireEnv('TEAM2_TEST_PASSWORD'));
+      await loginPage.login(disposableUser.email, disposableUser.password);
     } catch {
       // A failed fill can include its input in Playwright's call log.
-      throw new Error('T2-01 login could not be submitted. Check the login form locally.');
+      throw new Error('Login could not be submitted. Check the login form locally.');
     }
     await expect(homePage.loggedInAs).toContainText('Logged in as Team2 Tester01');
 

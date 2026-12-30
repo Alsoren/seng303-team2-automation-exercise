@@ -10,9 +10,9 @@ fail until the site is fixed; they stay as regression checks. Expected per brows
 cd automation
 npm install
 npx playwright install firefox   # the chrome project uses the Google Chrome installed on your computer
-cp .env.example .env   # then fill in the values locally
 ```
-`.env` is git-ignored. **Never commit the shared test password** or paste it into issues, sheets or code.
+No password, account or `.env` file is needed: every test creates its own account through the API and deletes it
+afterwards. `.env.example` lists two optional settings. `.env` is git-ignored.
 
 ## Run
 ```
@@ -21,13 +21,13 @@ npm run test:chrome
 npm run test:firefox
 npm run report           # open the HTML report
 npm run test:report      # delivery run: suite cases only, no traces
-npm run check:report     # scan the report for the test password
+npm run check:report     # safety check: scan the report for the shared team password
 ```
-Tests run serially (one worker): the site is a shared public demo and cases reuse team accounts.
+Tests run serially (one worker): the site is a shared public demo and parallel runs overload it.
 
 ## Layout
 - `playwright.config.ts` – Chrome and Firefox projects, serial run, trace on retry, screenshot on failure.
-- `src/config.ts` – environment access (`requireEnv`).
+- `src/config.ts` – site address, email prefix and the throwaway password, which is made up for each run.
 - `src/pages/` – Page Object Model, one file per page: `HomePage`, `LoginPage` (login and New User Signup forms),
   `SignupPage`, `ProductPage`, `CartPage`, `CheckoutPage`, `PaymentPage`. The tests only call these actions, so a
   change on the site is fixed in one file. `shared.ts` holds helpers that several pages need.
@@ -37,13 +37,25 @@ Tests run serially (one worker): the site is a shared public demo and cases reus
   site returns HTTP 200 for every response and labels JSON as `text/html` (defects #14, #15).
 - `src/fixtures.ts` – `cleanPage` (blocks ad hosts, dismisses consent banner) and `disposableUser`
   (creates an account with API 11, deletes it with API 12 after the test), plus one fixture per page object.
+- `codegen/` – one flow recorded with Playwright codegen and a comparison with our script. It is not part of the suite.
 - `tests/` – `smoke.spec.ts` checks the setup, plus the automated F1, F2, and F3 specs covering all 22 selected cases.
 
 ## Reports & Evidence
 - The delivery HTML report (generated with `npm run test:report`, checked with `npm run check:report`) is in `evidence/final/playwright`: 44 results, 16 passed and 28 failed. The README there explains the one result affected by site overload.  
+## Differences from the frozen cases
+The expected results are the same as in Manual Suite v1.0. Only the accounts differ:
+
+| Cases | Frozen case | Script |
+| --- | --- | --- |
+| TC-LOGIN-001, TC-CHK-001 to 032 | T2-01 | New account with the same name and address as T2-01 |
+| TC-LOGIN-002, TC-REG-016 | T2-07 | New account |
+| TC-LOGIN-004 | Account from TC-API-001 | New account created through API 11 |
+| TC-CHK-021 | T2-02, address restored after the test | New account, deleted after the test |
+| TC-REG-001, 002, 004 | Fixed email addresses | New address for each run |
+
 ## Rules
 - Only fake, `team2`-prefixed data. Accounts created by a test are deleted afterwards.
-- Accounts T2-01..T2-07 are never deleted or changed; tests that need to change one restore it.
+- The team accounts T2-01..T2-07 are not used by the scripts. Never delete them.
 - Screenshots and reports must not show passwords or personal data. Type passwords with `fillSecret`, not
   `fill`. Share a report only if it comes from `test:report` and `check:report` prints OK.
 - Case IDs in test titles must match the frozen Manual Suite v1.0, followed by the risk ID (for example

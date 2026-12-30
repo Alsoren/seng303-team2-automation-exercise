@@ -1,5 +1,5 @@
 import { test as base, expect, APIRequestContext } from '@playwright/test';
-import { requireEnv } from './config';
+import { THROWAWAY_PASSWORD } from './config';
 import { buildUser, uniqueEmail, UserData } from './data';
 import { createAccount, deleteAccount } from './api';
 import { CartPage, CheckoutPage, HomePage, LoginPage, PaymentPage, SignupPage } from './pages';
@@ -14,6 +14,7 @@ const BLOCKED_HOSTS = [
 
 export const test = base.extend<{
   cleanPage: import('@playwright/test').Page;
+  /** A new account for this test only: created with API 11, deleted with API 12 even when the test fails. */
   disposableUser: UserData;
   freshEmail: (tag: string) => string;
   homePage: HomePage;
@@ -46,10 +47,9 @@ export const test = base.extend<{
       return email;
     });
     const api: APIRequestContext = await playwright.request.newContext({ baseURL });
-    const password = requireEnv('TEAM2_TEST_PASSWORD');
     const leftBehind: string[] = [];
     for (const email of used) {
-      const res = await deleteAccount(api, email, password).catch(() => undefined);
+      const res = await deleteAccount(api, email, THROWAWAY_PASSWORD).catch(() => undefined);
       if (res?.responseCode !== 200 && res?.responseCode !== 404) leftBehind.push(email);
     }
     await api.dispose();
@@ -58,8 +58,7 @@ export const test = base.extend<{
 
   disposableUser: async ({ playwright, baseURL }, use) => {
     const api: APIRequestContext = await playwright.request.newContext({ baseURL });
-    const password = requireEnv('TEAM2_TEST_PASSWORD');
-    const user = buildUser(password);
+    const user = buildUser(THROWAWAY_PASSWORD);
     const created = await createAccount(api, user);
     expect(created.responseCode, `API 11 failed: ${created.raw}`).toBe(201);
     await use(user);
