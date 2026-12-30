@@ -3,6 +3,9 @@ dotenv.config();
 
 export const BASE_URL = process.env.BASE_URL ?? 'https://automationexercise.com';
 
+// Orders are placed only on the public demo site, whatever BASE_URL says.
+export const DEMO_ORIGIN = 'https://automationexercise.com';
+
 export function requireEnv(name: string): string {
   const v = process.env[name];
   if (!v) {

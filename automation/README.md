@@ -28,11 +28,15 @@ Tests run serially (one worker): the site is a shared public demo and cases reus
 ## Layout
 - `playwright.config.ts` – Chrome and Firefox projects, serial run, trace on retry, screenshot on failure.
 - `src/config.ts` – environment access (`requireEnv`).
-- `src/data.ts` – team2-prefixed unique emails, valid user and card data (fake data only).
+- `src/pages/` – Page Object Model, one file per page: `HomePage`, `LoginPage` (login and New User Signup forms),
+  `SignupPage`, `ProductPage`, `CartPage`, `CheckoutPage`, `PaymentPage`. The tests only call these actions, so a
+  change on the site is fixed in one file. `shared.ts` holds helpers that several pages need.
+- `src/data.ts` – all test data, fake only: unique team2-prefixed emails, valid user and card data, and the invalid
+  card data for risk R1.
 - `src/api.ts` – helpers for API 7, 11, 12, 13, 14. They read `responseCode` from the JSON body because the
   site returns HTTP 200 for every response and labels JSON as `text/html` (defects #14, #15).
 - `src/fixtures.ts` – `cleanPage` (blocks ad hosts, dismisses consent banner) and `disposableUser`
-  (creates an account with API 11, deletes it with API 12 after the test).
+  (creates an account with API 11, deletes it with API 12 after the test), plus one fixture per page object.
 - `tests/` – `smoke.spec.ts` checks the setup, plus the automated F1, F2, and F3 specs covering all 22 selected cases.
 
 ## Reports & Evidence
@@ -42,4 +46,7 @@ Tests run serially (one worker): the site is a shared public demo and cases reus
 - Accounts T2-01..T2-07 are never deleted or changed; tests that need to change one restore it.
 - Screenshots and reports must not show passwords or personal data. Type passwords with `fillSecret`, not
   `fill`. Share a report only if it comes from `test:report` and `check:report` prints OK.
-- Case IDs in test titles must match the frozen Manual Suite v1.0 (for example `TC-REG-001`).
+- Case IDs in test titles must match the frozen Manual Suite v1.0, followed by the risk ID (for example
+  `TC-REG-001 [R2]`).
+- Locators: `getByTestId` first (the site marks its fields with `data-qa`), then role or text. CSS only where the site
+  offers none of these.

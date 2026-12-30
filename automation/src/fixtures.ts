@@ -2,6 +2,7 @@ import { test as base, expect, APIRequestContext } from '@playwright/test';
 import { requireEnv } from './config';
 import { buildUser, uniqueEmail, UserData } from './data';
 import { createAccount, deleteAccount } from './api';
+import { CartPage, CheckoutPage, HomePage, LoginPage, PaymentPage, SignupPage } from './pages';
 
 const BLOCKED_HOSTS = [
   'googlesyndication.com',
@@ -15,6 +16,12 @@ export const test = base.extend<{
   cleanPage: import('@playwright/test').Page;
   disposableUser: UserData;
   freshEmail: (tag: string) => string;
+  homePage: HomePage;
+  loginPage: LoginPage;
+  signupPage: SignupPage;
+  cartPage: CartPage;
+  checkoutPage: CheckoutPage;
+  paymentPage: PaymentPage;
 }>({
   cleanPage: async ({ page }, use) => {
     await page.route('**/*', (route) => {
@@ -60,6 +67,14 @@ export const test = base.extend<{
     await api.dispose();
     expect(removed.responseCode, `Test account ${user.email} not deleted: ${removed.raw}`).toBe(200);
   },
+
+  // Page objects. All of them use cleanPage, so ads stay blocked in every test.
+  homePage: async ({ cleanPage }, use) => use(new HomePage(cleanPage)),
+  loginPage: async ({ cleanPage }, use) => use(new LoginPage(cleanPage)),
+  signupPage: async ({ cleanPage }, use) => use(new SignupPage(cleanPage)),
+  cartPage: async ({ cleanPage }, use) => use(new CartPage(cleanPage)),
+  checkoutPage: async ({ cleanPage }, use) => use(new CheckoutPage(cleanPage)),
+  paymentPage: async ({ cleanPage }, use) => use(new PaymentPage(cleanPage)),
 });
 
 export { expect };

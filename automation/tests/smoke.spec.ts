@@ -3,10 +3,10 @@ import { hasEnv, requireEnv } from '../src/config';
 import { verifyLogin } from '../src/api';
 
 
-test('home page loads', async ({ cleanPage }) => {
-  await cleanPage.goto('/');
+test('home page loads', async ({ cleanPage, homePage }) => {
+  await homePage.open();
   await expect(cleanPage).toHaveTitle(/Automation Exercise/i);
-  await expect(cleanPage.locator('a[href="/login"]').first()).toBeVisible();
+  await expect(homePage.signupLoginLink).toBeVisible();
 });
 
 test('API helper parses responseCode even though HTTP status is 200 (defects #14, #15)', async ({ request }) => {
