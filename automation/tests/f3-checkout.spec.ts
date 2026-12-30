@@ -1,5 +1,5 @@
 import { test, expect } from '../src/fixtures';
-import { DEMO_ORIGIN } from '../src/config';
+import { DEMO_ORIGIN, requireDemoSite } from '../src/config';
 import { invalidPayments, validCard } from '../src/data';
 
 // Cases that fail because of an open defect. They stay red until the site is fixed.
@@ -26,9 +26,7 @@ test.describe('F3 Checkout', () => {
     checkoutPage,
     disposableUser,
   }) => {
-    if (!baseURL || new URL(baseURL).origin !== DEMO_ORIGIN) {
-      throw new Error('Checkout requires the Automation Exercise demo site.');
-    }
+    requireDemoSite(baseURL);
 
     await loginPage.open();
     await expect(page).toHaveURL(DEMO_ORIGIN + '/login');

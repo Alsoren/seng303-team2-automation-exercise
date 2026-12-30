@@ -31,7 +31,12 @@ Three packs for the delivery, each in Chrome and with its own report in `reports
 | `npm run test:deliberate-failure` | TC-CHK-001 with a wrong expected text on purpose | 1 failed, with a trace and a screenshot |
 
 Open a report with `npx playwright show-report reports/<folder>`. Before sharing one, team members can run
-`npm run check:report -- reports/<folder>`, a safety check for the shared team password.
+`npm run check:report -- reports/<folder>`. It scans the report and its trace files:
+
+- Shared team password: `OK`, `SHARED PASSWORD FOUND` (do not share the report), or `SKIPPED` when
+  `TEAM2_TEST_PASSWORD` is not set in `.env`. The tests do not use this password.
+- Throwaway passwords of the test accounts: `OK` or `NOTE`. The deliberate failure report has a trace, so a note is
+  normal there. The tests delete these accounts, so the passwords no longer work.
 
 The demo site sometimes answers with "This website is under heavy load (queue full)". The run then ends with
 `SITE OVERLOADED, this run is not valid` and the names of the tests it stopped. Wait a few minutes and run again. The
@@ -73,7 +78,7 @@ The expected results are the same as in Manual Suite v1.0. Only the accounts dif
 - Only fake, `team2`-prefixed data. Accounts created by a test are deleted afterwards.
 - The team accounts T2-01..T2-07 are not used by the scripts. Never delete them.
 - Screenshots and reports must not show passwords or personal data. Type passwords with `fillSecret`, not
-  `fill`. Share a report only if `check:report` prints OK.
+  `fill`. Run `check:report` before sharing a report. Never share one with `SHARED PASSWORD FOUND`.
 - Case IDs in test titles must match the frozen Manual Suite v1.0, followed by the risk ID (for example
   `TC-REG-001 [R2]`).
 - Locators: `getByTestId` first (the site marks its fields with `data-qa`), then role or text. CSS only where the site
