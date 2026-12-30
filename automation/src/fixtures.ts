@@ -1,7 +1,9 @@
 import { test as base, expect, APIRequestContext } from '@playwright/test';
-import { requireEnv } from './config';
+import { THROWAWAY_PASSWORD } from './config';
 import { buildUser, uniqueEmail, UserData } from './data';
 import { createAccount, deleteAccount } from './api';
+import { OVERLOAD_ANNOTATION, OVERLOAD_MESSAGE, OVERLOAD_TEXT } from './overloadReporter';
+import { CartPage, CheckoutPage, HomePage, LoginPage, PaymentPage, SignupPage } from './pages';
 
 const BLOCKED_HOSTS = [
   'googlesyndication.com',
@@ -13,10 +15,17 @@ const BLOCKED_HOSTS = [
 
 export const test = base.extend<{
   cleanPage: import('@playwright/test').Page;
+  /** A new account for this test only: created with API 11, deleted with API 12 even when the test fails. */
   disposableUser: UserData;
   freshEmail: (tag: string) => string;
+  homePage: HomePage;
+  loginPage: LoginPage;
+  signupPage: SignupPage;
+  cartPage: CartPage;
+  checkoutPage: CheckoutPage;
+  paymentPage: PaymentPage;
 }>({
-  cleanPage: async ({ page }, use) => {
+  cleanPage: async ({ page }, use, testInfo) => {
     await page.route('**/*', (route) => {
       const host = new URL(route.request().url()).hostname;
       if (BLOCKED_HOSTS.some((h) => host.endsWith(h))) return route.abort();
@@ -29,6 +38,12 @@ export const test = base.extend<{
       }
     });
     await use(page);
+
+    // Mark a failure caused by the overload page of the demo site (risk R12). The result itself does not change.
+    if (testInfo.status !== testInfo.expectedStatus) {
+      const overloaded = await page.getByText(OVERLOAD_TEXT).first().isVisible().catch(() => false);
+      if (overloaded) testInfo.annotations.push({ type: OVERLOAD_ANNOTATION, description: OVERLOAD_MESSAGE });
+    }
   },
 
   freshEmail: async ({ playwright, baseURL }, use) => {
@@ -39,10 +54,9 @@ export const test = base.extend<{
       return email;
     });
     const api: APIRequestContext = await playwright.request.newContext({ baseURL });
-    const password = requireEnv('TEAM2_TEST_PASSWORD');
     const leftBehind: string[] = [];
     for (const email of used) {
-      const res = await deleteAccount(api, email, password).catch(() => undefined);
+      const res = await deleteAccount(api, email, THROWAWAY_PASSWORD).catch(() => undefined);
       if (res?.responseCode !== 200 && res?.responseCode !== 404) leftBehind.push(email);
     }
     await api.dispose();
@@ -51,8 +65,7 @@ export const test = base.extend<{
 
   disposableUser: async ({ playwright, baseURL }, use) => {
     const api: APIRequestContext = await playwright.request.newContext({ baseURL });
-    const password = requireEnv('TEAM2_TEST_PASSWORD');
-    const user = buildUser(password);
+    const user = buildUser(THROWAWAY_PASSWORD);
     const created = await createAccount(api, user);
     expect(created.responseCode, `API 11 failed: ${created.raw}`).toBe(201);
     await use(user);
@@ -60,6 +73,14 @@ export const test = base.extend<{
     await api.dispose();
     expect(removed.responseCode, `Test account ${user.email} not deleted: ${removed.raw}`).toBe(200);
   },
+
+  // Page objects. All of them use cleanPage, so ads stay blocked in every test.
+  homePage: async ({ cleanPage }, use) => use(new HomePage(cleanPage)),
+  loginPage: async ({ cleanPage }, use) => use(new LoginPage(cleanPage)),
+  signupPage: async ({ cleanPage }, use) => use(new SignupPage(cleanPage)),
+  cartPage: async ({ cleanPage }, use) => use(new CartPage(cleanPage)),
+  checkoutPage: async ({ cleanPage }, use) => use(new CheckoutPage(cleanPage)),
+  paymentPage: async ({ cleanPage }, use) => use(new PaymentPage(cleanPage)),
 });
 
 export { expect };

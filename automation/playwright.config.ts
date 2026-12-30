@@ -15,9 +15,11 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   retries: 1,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [['list'], ['html', { open: 'never' }], ['./src/overloadReporter.ts']],
   use: {
     baseURL: process.env.BASE_URL ?? 'https://automationexercise.com',
+    // The site marks its fields with data-qa, so getByTestId uses that attribute.
+    testIdAttribute: 'data-qa',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'off',

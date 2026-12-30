@@ -1,37 +1,15 @@
 import { test, expect } from '../src/fixtures';
 import { updateAccount } from '../src/api';
-import { prepareCart } from '../src/cart';
-import { hasEnv } from '../src/config';
-import { UserData } from '../src/data';
-import { loggedInAs, openSignupLogin, submitLogin } from '../src/pages';
+import { updatedDetails } from '../src/data';
 
-// TC-CHK-021 inputs from the frozen Manual Suite v1.0, except email and password.
-const updatedDetails: Omit<UserData, 'email' | 'password'> = {
-  name: 'Team2 Tester02',
-  title: 'Mrs',
-  birth_date: '11',
-  birth_month: '01',
-  birth_year: '2002',
-  firstname: 'Tester02',
-  lastname: 'Team2',
-  company: 'Team2 QA',
-  address1: '202 Updated Avenue',
-  address2: 'Apt 2',
-  country: 'United States',
-  state: 'Texas',
-  city: 'Dallas',
-  zipcode: '75201',
-  mobile_number: '5125550102',
-};
-
+// Risk R6 (CAT II): the checkout page shows wrong or stale account data after an update.
 test.describe('F3 Checkout with API 13', () => {
-  // Skip in beforeEach: it runs before the disposableUser fixture, which needs the password.
-  test.beforeEach(() => {
-    test.skip(!hasEnv('TEAM2_TEST_PASSWORD'), 'Set TEAM2_TEST_PASSWORD in .env');
-  });
-
-  test('TC-CHK-021 Address updated through API 13 appears on the checkout page', async ({
+  test('TC-CHK-021 [R6] Address updated through API 13 appears on the checkout page', async ({
     cleanPage: page,
+    homePage,
+    loginPage,
+    cartPage,
+    checkoutPage,
     disposableUser,
     request,
   }, testInfo) => {
@@ -49,16 +27,15 @@ test.describe('F3 Checkout with API 13', () => {
     expect(updated.responseCode, `API 13 failed: ${updated.raw}`).toBe(200);
     expect(updated.message).toBe('User updated!');
 
-    await openSignupLogin(page);
-    await submitLogin(page, disposableUser.email, disposableUser.password);
-    await expect(loggedInAs(page)).toBeVisible();
+    await loginPage.open();
+    await loginPage.login(disposableUser.email, disposableUser.password);
+    await expect(homePage.loggedInAs).toBeVisible();
 
-    await prepareCart(page);
-    await page.getByText('Proceed To Checkout', { exact: true }).click();
+    await cartPage.prepareWithBlueTop();
+    await cartPage.proceedToCheckout();
     await expect(page).toHaveURL(/\/checkout$/);
 
-    for (const id of ['#address_delivery', '#address_invoice']) {
-      const address = page.locator(id);
+    for (const address of [checkoutPage.deliveryAddress, checkoutPage.billingAddress]) {
       await expect(address).toContainText(updatedDetails.address1);
       await expect(address).toContainText(updatedDetails.city);
       await expect(address).toContainText(updatedDetails.zipcode);

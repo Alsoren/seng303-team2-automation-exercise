@@ -1,4 +1,8 @@
-// Scans a Playwright HTML report for the shared test password. It never prints the password.
+// Scans a Playwright HTML report, with its trace files, for two kinds of passwords. It never prints a password.
+// 1. The shared team password. The tests do not use it, so this is a safety net. It needs TEAM2_TEST_PASSWORD
+//    in .env. Without it this scan is reported as SKIPPED, not as OK. Finding the password is an error.
+// 2. The throwaway passwords of the test accounts, found by their format (see THROWAWAY_PASSWORD in src/config.ts).
+//    A trace contains them. This is a note, not an error: the tests delete these accounts and fail if they cannot.
 import 'dotenv/config';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,16 +16,15 @@ function stop(message) {
   process.exit(1);
 }
 
-if (!secret) stop('TEAM2_TEST_PASSWORD is missing in .env');
 if (!existsSync(join(folder, 'index.html'))) stop(`No report found in ${folder}. Run the tests first.`);
 
 // The password can appear as plain text or encoded for a URL, a form, JSON or HTML.
-const html = secret
+const html = (secret ?? '')
   .replace(/&/g, '&amp;')
   .replace(/</g, '&lt;')
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
-const forms = [
+const forms = !secret ? [] : [
   secret,
   encodeURIComponent(secret),
   new URLSearchParams({ p: secret }).toString().slice(2),
@@ -29,7 +32,10 @@ const forms = [
   html,
 ];
 
+const THROWAWAY = /T2-[0-9a-f]{8}-[0-9a-f]{4}/;
+
 const found = [];
+const throwaway = [];
 let scanned = 0;
 let reportData = 0;
 
@@ -53,6 +59,7 @@ function unzip(buf) {
 function scan(name, buf) {
   scanned += 1;
   if (forms.some((form) => buf.includes(form))) found.push(name);
+  if (THROWAWAY.test(buf.toString('latin1'))) throwaway.push(name);
   if (buf.subarray(0, 4).equals(Buffer.from([0x50, 0x4b, 3, 4]))) {
     for (const [inner, data] of unzip(buf)) scan(`${name} > ${inner}`, data);
   }
@@ -75,5 +82,16 @@ function walk(dir) {
 
 walk(folder);
 if (!reportData) stop('The results inside index.html could not be read, so the report was not checked.');
-if (found.length) stop(`PASSWORD FOUND, do not share this report:\n${found.join('\n')}`);
-console.log(`OK: password not found (${scanned} items scanned)`);
+if (found.length) stop(`SHARED PASSWORD FOUND, do not share this report:\n${found.join('\n')}`);
+
+console.log(`${scanned} items scanned in ${folder}`);
+console.log(
+  secret
+    ? 'OK: shared password not found.'
+    : 'SKIPPED: shared password not checked, because TEAM2_TEST_PASSWORD is not set on this computer.',
+);
+console.log(
+  throwaway.length
+    ? `NOTE: throwaway passwords of test accounts found in ${throwaway.length} items:\n  ${throwaway.join('\n  ')}`
+    : 'OK: no throwaway passwords found.',
+);
