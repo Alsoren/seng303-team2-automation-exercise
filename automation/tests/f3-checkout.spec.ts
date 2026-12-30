@@ -2,6 +2,9 @@ import { test, expect } from '../src/fixtures';
 import { DEMO_ORIGIN } from '../src/config';
 import { invalidPayments, validCard } from '../src/data';
 
+// Cases that fail because of an open defect. They stay red until the site is fixed.
+const knownDefect = { tag: '@known-defect' };
+
 // Capture failure evidence while keeping traces and video disabled.
 test.use({
   trace: 'off',
@@ -56,7 +59,7 @@ test.describe('F3 Checkout', () => {
   });
 
   for (const { id, title, change, field, label, defect } of invalidPayments) {
-    test(`TC-CHK-${id} [R1] Payment rejects ${title}`, async ({ cleanPage: page, paymentPage }, testInfo) => {
+    test(`TC-CHK-${id} [R1] Payment rejects ${title}`, knownDefect, async ({ cleanPage: page, paymentPage }, testInfo) => {
       testInfo.annotations.push({ type: 'known-defect', description: defect });
       await paymentPage.pay({ ...validCard, ...change });
 

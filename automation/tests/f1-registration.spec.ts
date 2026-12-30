@@ -2,6 +2,9 @@ import { test, expect } from '../src/fixtures';
 import { THROWAWAY_PASSWORD } from '../src/config';
 import { duplicateSignupName, regCaseInput } from '../src/data';
 
+// Cases that fail because of an open defect. They stay red until the site is fixed.
+const knownDefect = { tag: '@known-defect' };
+
 // Risk R2 (CAT II): registration stores invalid contact data.
 test.describe('F1 Registration', () => {
   test('TC-REG-001 [R2] Registration with valid data creates the account', async ({
@@ -22,7 +25,7 @@ test.describe('F1 Registration', () => {
     await expect(homePage.loggedInAs).toContainText('Logged in as Team2 Reg');
   });
 
-  test('TC-REG-002 [R2] Signup rejects letters in Mobile Number', async ({
+  test('TC-REG-002 [R2] Signup rejects letters in Mobile Number', knownDefect, async ({
     cleanPage: page,
     loginPage,
     signupPage,
@@ -43,7 +46,7 @@ test.describe('F1 Registration', () => {
     expect(await signupPage.mobileNumberShowsError(), 'An error message for Mobile Number should be shown').toBe(true);
   });
 
-  test('TC-REG-004 [R2] Signup rejects letters in Zipcode', async ({
+  test('TC-REG-004 [R2] Signup rejects letters in Zipcode', knownDefect, async ({
     cleanPage: page,
     loginPage,
     signupPage,

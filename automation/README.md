@@ -20,9 +20,21 @@ npm test                 # both browsers
 npm run test:chrome
 npm run test:firefox
 npm run report           # open the HTML report
-npm run test:report      # delivery run: suite cases only, no traces
-npm run check:report     # safety check: scan the report for the shared team password
 ```
+
+Three packs for the delivery, each in Chrome and with its own report in `reports/<pack>_<date>_<time>`:
+
+| Command | What it runs | Expected result |
+| --- | --- | --- |
+| `npm run test:passing` | The 8 cases without an open defect | 8 passed, about 2 minutes |
+| `npm run test:known-defects` | The 14 cases linked to open defects | 14 failed, because the site accepts invalid data |
+| `npm run test:deliberate-failure` | TC-CHK-001 with a wrong expected text on purpose | 1 failed, with a trace and a screenshot |
+
+Open a report with `npx playwright show-report reports/<folder>`. Before sharing one, team members can run
+`npm run check:report -- reports/<folder>`, a safety check for the shared team password.
+
+If a page says "This website is under heavy load (queue full)", the run is not valid. Wait a few minutes and run again.
+
 Tests run serially (one worker): the site is a shared public demo and parallel runs overload it.
 
 ## Layout
@@ -38,10 +50,11 @@ Tests run serially (one worker): the site is a shared public demo and parallel r
 - `src/fixtures.ts` – `cleanPage` (blocks ad hosts, dismisses consent banner) and `disposableUser`
   (creates an account with API 11, deletes it with API 12 after the test), plus one fixture per page object.
 - `codegen/` – one flow recorded with Playwright codegen and a comparison with our script. It is not part of the suite.
+- `deliberate-failure/` – one test with a wrong expected value. It never runs with the suite.
 - `tests/` – `smoke.spec.ts` checks the setup, plus the automated F1, F2, and F3 specs covering all 22 selected cases.
 
 ## Reports & Evidence
-- The delivery HTML report (generated with `npm run test:report`, checked with `npm run check:report`) is in `evidence/final/playwright`: 44 results, 16 passed and 28 failed. The README there explains the one result affected by site overload.  
+- The HTML report of the December runs (Chrome and Firefox, before the page objects and the packs) is in `evidence/final/playwright`: 44 results, 16 passed and 28 failed. The README there explains the one result affected by site overload.  
 ## Differences from the frozen cases
 The expected results are the same as in Manual Suite v1.0. Only the accounts differ:
 
@@ -57,7 +70,7 @@ The expected results are the same as in Manual Suite v1.0. Only the accounts dif
 - Only fake, `team2`-prefixed data. Accounts created by a test are deleted afterwards.
 - The team accounts T2-01..T2-07 are not used by the scripts. Never delete them.
 - Screenshots and reports must not show passwords or personal data. Type passwords with `fillSecret`, not
-  `fill`. Share a report only if it comes from `test:report` and `check:report` prints OK.
+  `fill`. Share a report only if `check:report` prints OK.
 - Case IDs in test titles must match the frozen Manual Suite v1.0, followed by the risk ID (for example
   `TC-REG-001 [R2]`).
 - Locators: `getByTestId` first (the site marks its fields with `data-qa`), then role or text. CSS only where the site

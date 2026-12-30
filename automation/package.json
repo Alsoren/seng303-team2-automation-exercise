@@ -7,8 +7,10 @@
     "test": "playwright test",
     "test:chrome": "playwright test --project=chrome",
     "test:firefox": "playwright test --project=firefox",
-    "test:report": "playwright test --grep TC- --trace off",
-    "check:report": "node scripts/check-report.mjs playwright-report",
+    "test:passing": "playwright test --config=playwright.passing.config.ts --project=chrome",
+    "test:known-defects": "playwright test --config=playwright.known-defects.config.ts --project=chrome",
+    "test:deliberate-failure": "playwright test --config=playwright.deliberate-failure.config.ts --project=chrome",
+    "check:report": "node scripts/check-report.mjs",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit"
   },
