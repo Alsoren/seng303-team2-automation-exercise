@@ -2,6 +2,7 @@ import { test as base, expect, APIRequestContext } from '@playwright/test';
 import { THROWAWAY_PASSWORD } from './config';
 import { buildUser, uniqueEmail, UserData } from './data';
 import { createAccount, deleteAccount } from './api';
+import { OVERLOAD_ANNOTATION, OVERLOAD_MESSAGE, OVERLOAD_TEXT } from './overloadReporter';
 import { CartPage, CheckoutPage, HomePage, LoginPage, PaymentPage, SignupPage } from './pages';
 
 const BLOCKED_HOSTS = [
@@ -24,7 +25,7 @@ export const test = base.extend<{
   checkoutPage: CheckoutPage;
   paymentPage: PaymentPage;
 }>({
-  cleanPage: async ({ page }, use) => {
+  cleanPage: async ({ page }, use, testInfo) => {
     await page.route('**/*', (route) => {
       const host = new URL(route.request().url()).hostname;
       if (BLOCKED_HOSTS.some((h) => host.endsWith(h))) return route.abort();
@@ -37,6 +38,12 @@ export const test = base.extend<{
       }
     });
     await use(page);
+
+    // Mark a failure caused by the overload page of the demo site (risk R12). The result itself does not change.
+    if (testInfo.status !== testInfo.expectedStatus) {
+      const overloaded = await page.getByText(OVERLOAD_TEXT).first().isVisible().catch(() => false);
+      if (overloaded) testInfo.annotations.push({ type: OVERLOAD_ANNOTATION, description: OVERLOAD_MESSAGE });
+    }
   },
 
   freshEmail: async ({ playwright, baseURL }, use) => {

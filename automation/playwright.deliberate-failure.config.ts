@@ -7,6 +7,6 @@ export default defineConfig(base, {
   testDir: './deliberate-failure',
   retries: 0,
   outputDir: './test-results/deliberate-failure',
-  reporter: [['list'], ['html', { open: 'never', outputFolder: reportFolder('deliberate-failure') }]],
+  reporter: [['list'], ['html', { open: 'never', outputFolder: reportFolder('deliberate-failure') }], ['./src/overloadReporter.ts']],
   use: { trace: 'on', screenshot: 'on' },
 });

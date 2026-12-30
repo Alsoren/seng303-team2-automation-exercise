@@ -7,6 +7,6 @@ export default defineConfig(base, {
   grep: /@known-defect/,
   retries: 0,
   outputDir: './test-results/known-defects',
-  reporter: [['list'], ['html', { open: 'never', outputFolder: reportFolder('known-defects') }]],
+  reporter: [['list'], ['html', { open: 'never', outputFolder: reportFolder('known-defects') }], ['./src/overloadReporter.ts']],
   use: { trace: 'off' },
 });

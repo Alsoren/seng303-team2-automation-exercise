@@ -33,7 +33,9 @@ Three packs for the delivery, each in Chrome and with its own report in `reports
 Open a report with `npx playwright show-report reports/<folder>`. Before sharing one, team members can run
 `npm run check:report -- reports/<folder>`, a safety check for the shared team password.
 
-If a page says "This website is under heavy load (queue full)", the run is not valid. Wait a few minutes and run again.
+The demo site sometimes answers with "This website is under heavy load (queue full)". The run then ends with
+`SITE OVERLOADED, this run is not valid` and the names of the tests it stopped. Wait a few minutes and run again. The
+check knows only this page: after other site problems, such as a timeout, read the error messages.
 
 Tests run serially (one worker): the site is a shared public demo and parallel runs overload it.
 
@@ -50,6 +52,7 @@ Tests run serially (one worker): the site is a shared public demo and parallel r
 - `src/fixtures.ts` – `cleanPage` (blocks ad hosts, dismisses consent banner) and `disposableUser`
   (creates an account with API 11, deletes it with API 12 after the test), plus one fixture per page object.
 - `codegen/` – one flow recorded with Playwright codegen and a comparison with our script. It is not part of the suite.
+- `src/overloadReporter.ts` – prints a warning when the site was overloaded during a run (risk R12).
 - `deliberate-failure/` – one test with a wrong expected value. It never runs with the suite.
 - `tests/` – `smoke.spec.ts` checks the setup, plus the automated F1, F2, and F3 specs covering all 22 selected cases.
 
