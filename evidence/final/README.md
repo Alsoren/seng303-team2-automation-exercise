@@ -3,7 +3,7 @@
 This folder collects all test execution evidence produced during the **Final Delivery** phase (December 23–30, 2026) for SENG303 Team 2. Phase 2 evidence remains untouched in `evidence/phase2/`.
 
 ## Folder Structure
-- `playwright/` — Sanitized HTML test report (`PW-5`, 44 results across Chrome and Firefox: 22 cases × 2 browsers, no setup tests or traces).
+- `playwright/` — Sanitized HTML test report (`PW-5`, 44 results across Chrome and Firefox: 22 cases × 2 browsers, no setup tests or traces). `playwright/2026-12-31/` holds the official runs of the final code: three passing runs, the known-defect pack, the deliberate failure and one Firefox run.
 - `api/` — Sanitized Postman collection run report and summary screenshots (`E5`).
 - `ai/` — AI-generated test case execution screenshots and raw evidence (`AI-3`).
 - `manual/` — Screenshots for optional final manual runs (e.g., `E13`: `TC-REG-022`, `TC-REG-023`) and exploratory evidence if needed.
@@ -16,5 +16,5 @@ To keep files consistent and easy to link from the Final Report:
 - **Manual Runs (`E13` etc.):** `manual/final-run-XX_TC-ID.png` (add `_form` / `_result` if multiple shots per case).
 
 ## Important Rules
-- **No credentials or sensitive data:** Never commit passwords, tokens, or raw Playwright trace files containing request bodies.
+- **No credentials or sensitive data:** Never commit passwords, tokens, or raw Playwright trace files containing request bodies. Exception: the traces in `playwright/2026-12-31/` contain only throwaway passwords of deleted test accounts.
 - **Immutability:** Do not modify or overwrite any files inside `evidence/phase2/`.
