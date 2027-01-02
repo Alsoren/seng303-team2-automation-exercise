@@ -1,17 +1,13 @@
 {
   "info": {
     "_postman_id": "125453f7-d38b-4332-859a-2609e8ca0b9d",
-    "name": "SENG303 Team 2 - API Suite Final Draft",
-    "description": "Order follows P4 API. Set teamPassword and accountAEmail in your own Postman environment; never commit the password.",
+    "name": "SENG303 Team 2 - API Suite",
+    "description": "Set these variables in a local Postman environment: baseUrl, apiEmail, teamPassword, accountAEmail, deleteNegativeEmail, deleteNegativePassword. Keep passwords in the local environment and never commit its populated values. Run Passing cases, Known defects, and Deliberate failure separately. The last folder intentionally fails.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "60845870",
     "_collection_link": "https://go.postman.co/collection/60845870-125453f7-d38b-4332-859a-2609e8ca0b9d?source=collection_link"
   },
   "item": [
-    {
-      "name": "Test cases (P4 API order)",
-      "item": []
-    },
     {
       "name": "Helpers (not test cases)",
       "item": [
@@ -277,7 +273,11 @@
                   "const b = pm.response.json();",
                   "console.log('HTTP', pm.response.code, '| Content-Type:', pm.response.headers.get('Content-Type'), '| Allow:', pm.response.headers.get('Allow'));",
                   "pm.test('responseCode is 201', () => pm.expect(b.responseCode).to.eql(201));",
-                  "pm.test('message', () => pm.expect(b.message).to.eql(\"User created!\"));"
+                  "pm.test('message', () => pm.expect(b.message).to.eql(\"User created!\"));",
+                  "",
+                  "pm.test('HTTP status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
                 ]
               }
             }
@@ -400,7 +400,11 @@
                   "const b = pm.response.json();",
                   "console.log('HTTP', pm.response.code, '| Content-Type:', pm.response.headers.get('Content-Type'), '| Allow:', pm.response.headers.get('Allow'));",
                   "pm.test('responseCode is 400', () => pm.expect(b.responseCode).to.eql(400));",
-                  "pm.test('message', () => pm.expect(b.message).to.eql(\"Email already exists!\"));"
+                  "pm.test('message', () => pm.expect(b.message).to.eql(\"Email already exists!\"));",
+                  "",
+                  "pm.test('HTTP status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
                 ]
               }
             }
@@ -571,7 +575,11 @@
                   "const b = pm.response.json();",
                   "console.log('HTTP', pm.response.code, '| Content-Type:', pm.response.headers.get('Content-Type'), '| Allow:', pm.response.headers.get('Allow'));",
                   "pm.test('responseCode is 404', () => pm.expect(b.responseCode).to.eql(404));",
-                  "pm.test('message', () => pm.expect(b.message).to.eql(\"Account not found with this email, try another email!\"));"
+                  "pm.test('message', () => pm.expect(b.message).to.eql(\"Account not found with this email, try another email!\"));",
+                  "",
+                  "pm.test('HTTP status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
                 ]
               }
             }
@@ -610,7 +618,11 @@
                   "const b = pm.response.json();",
                   "console.log('HTTP', pm.response.code, '| Content-Type:', pm.response.headers.get('Content-Type'), '| Allow:', pm.response.headers.get('Allow'));",
                   "pm.test('responseCode is 200', () => pm.expect(b.responseCode).to.eql(200));",
-                  "pm.test('message', () => pm.expect(b.message).to.eql(\"User exists!\"));"
+                  "pm.test('message', () => pm.expect(b.message).to.eql(\"User exists!\"));",
+                  "",
+                  "pm.test('HTTP status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
                 ]
               }
             }
@@ -658,7 +670,11 @@
                   "const b = pm.response.json();",
                   "console.log('HTTP', pm.response.code, '| Content-Type:', pm.response.headers.get('Content-Type'), '| Allow:', pm.response.headers.get('Allow'));",
                   "pm.test('responseCode is 404', () => pm.expect(b.responseCode).to.eql(404));",
-                  "pm.test('message', () => pm.expect(b.message).to.eql(\"User not found!\"));"
+                  "pm.test('message', () => pm.expect(b.message).to.eql(\"User not found!\"));",
+                  "",
+                  "pm.test('HTTP status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
                 ]
               }
             }
@@ -706,7 +722,11 @@
                   "const b = pm.response.json();",
                   "console.log('HTTP', pm.response.code, '| Content-Type:', pm.response.headers.get('Content-Type'), '| Allow:', pm.response.headers.get('Allow'));",
                   "pm.test('responseCode is 404', () => pm.expect(b.responseCode).to.eql(404));",
-                  "pm.test('message', () => pm.expect(b.message).to.eql(\"User not found!\"));"
+                  "pm.test('message', () => pm.expect(b.message).to.eql(\"User not found!\"));",
+                  "",
+                  "pm.test('HTTP status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
                 ]
               }
             }
@@ -754,7 +774,11 @@
                   "const b = pm.response.json();",
                   "console.log('HTTP', pm.response.code, '| Content-Type:', pm.response.headers.get('Content-Type'), '| Allow:', pm.response.headers.get('Allow'));",
                   "pm.test('responseCode is 400', () => pm.expect(b.responseCode).to.eql(400));",
-                  "pm.test('message', () => pm.expect(b.message).to.eql(\"Bad request, email or password parameter is missing in POST request.\"));"
+                  "pm.test('message', () => pm.expect(b.message).to.eql(\"Bad request, email or password parameter is missing in POST request.\"));",
+                  "",
+                  "pm.test('HTTP status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
                 ]
               }
             }
@@ -797,7 +821,11 @@
                   "const b = pm.response.json();",
                   "console.log('HTTP', pm.response.code, '| Content-Type:', pm.response.headers.get('Content-Type'), '| Allow:', pm.response.headers.get('Allow'));",
                   "pm.test('responseCode is 400', () => pm.expect(b.responseCode).to.eql(400));",
-                  "pm.test('message', () => pm.expect(b.message).to.eql(\"Bad request, email or password parameter is missing in POST request.\"));"
+                  "pm.test('message', () => pm.expect(b.message).to.eql(\"Bad request, email or password parameter is missing in POST request.\"));",
+                  "",
+                  "pm.test('HTTP status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
                 ]
               }
             }
@@ -1509,7 +1537,7 @@
                 "deleteAccount"
               ]
             },
-            "description": "Run last, after TC-LOGIN-004. Then GET /api/getUserDetailByEmail?email=[team2.api.01@example.com](https://mailto:team2.api.01@example.com): responseCode 404.\n\n```\nTest Case ID: TC-API-015\nRisk ID: R13\n\n ```"
+            "description": "```\nTest Case ID: TC-API-015\nRisk ID: R13\n\n ```"
           },
           "response": []
         },
@@ -1560,7 +1588,7 @@
                 "deleteAccount"
               ]
             },
-            "description": "Run last, after TC-LOGIN-004. Then GET /api/getUserDetailByEmail?email=[team2.api.01@example.com](https://mailto:team2.api.01@example.com): responseCode 404.\n\n```\nTest Case ID: TC-API-017\nRisk ID: R13\n\n ```"
+            "description": "```\nTest Case ID: TC-API-017\nRisk ID: R13\n\n ```"
           },
           "response": []
         },
@@ -1598,7 +1626,7 @@
                 "updateAccount"
               ]
             },
-            "description": "Run last, after TC-LOGIN-004. Then GET /api/getUserDetailByEmail?email=[team2.api.01@example.com](https://mailto:team2.api.01@example.com): responseCode 404.\n\n```\nTest Case ID: TC-API-018\nRisk ID: R6\n\n\n ```"
+            "description": "```\nTest Case ID: TC-API-018\nRisk ID: R6\n\n\n ```"
           },
           "response": []
         },
@@ -1618,6 +1646,10 @@
                   "",
                   "pm.test('Missing email is reported', () => {",
                   "    pm.expect(b.message.toLowerCase()).to.include('email');",
+                  "});",
+                  "",
+                  "pm.test('HTTP status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
                   "});"
                 ]
               }
@@ -2022,6 +2054,10 @@
                   "",
                   "pm.test('Wrong password is rejected', () => {",
                   "    pm.expect(b.responseCode).to.be.oneOf([400, 401, 403, 404]);",
+                  "});",
+                  "",
+                  "pm.test('HTTP status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
                   "});"
                 ]
               }
@@ -2066,7 +2102,7 @@
                 "deleteAccount"
               ]
             },
-            "description": "Run last, after TC-LOGIN-004. Then GET /api/getUserDetailByEmail?email=[team2.api.01@example.com](https://mailto:team2.api.01@example.com): responseCode 404.\n\n```\nTest Case ID: TC-API-016\nRisk ID: R13\n\n ```"
+            "description": "```\nTest Case ID: TC-API-016\nRisk ID: R13\n\n ```"
           },
           "response": []
         },
@@ -2203,7 +2239,11 @@
                   "console.log('HTTP', pm.response.code, '| Content-Type:', pm.response.headers.get('Content-Type'), '| Allow:', pm.response.headers.get('Allow'));",
                   "pm.test('responseCode is 405', () => pm.expect(b.responseCode).to.eql(405));",
                   "pm.test('message', () => pm.expect(b.message).to.eql(\"This request method is not supported.\"));",
-                  "pm.test('Allow does not list DELETE', () => pm.expect(pm.response.headers.get('Allow') || '').to.not.include('DELETE'));"
+                  "pm.test('Allow does not list DELETE', () => pm.expect(pm.response.headers.get('Allow') || '').to.not.include('DELETE'));",
+                  "",
+                  "pm.test('HTTP status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
                 ]
               }
             }
@@ -2255,7 +2295,11 @@
                   "    'tc003Created',",
                   "    String(pm.response.code === 200 &&",
                   "           pm.response.json().responseCode === 201)",
-                  ");"
+                  ");",
+                  "",
+                  "pm.test('HTTP status is 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
                 ]
               }
             },
@@ -3190,6 +3234,50 @@
               ]
             },
             "description": "Run last, after TC-LOGIN-004. Then GET /api/getUserDetailByEmail?email=team2.api.01@example.com: responseCode 404."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Deliberate failure",
+      "item": [
+        {
+          "name": "Deliberate failure - TC-API-005",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b = pm.response.json();",
+                  "pm.test('Deliberate failure - expected 200', () => {",
+                  "    pm.expect(b.responseCode).to.eql(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/getUserDetailByEmail?email=team2.noone99@example.com",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "team2.noone99@example.com"
+                }
+              ]
+            },
+            "description": "```\nTest Case ID: TC-API-005\nRisk ID: R2\n\n ```"
           },
           "response": []
         }
