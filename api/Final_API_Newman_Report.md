@@ -10,9 +10,14 @@
 
 | Run | Requests | Assertions | Passed | Failed |
 |---|---:|---:|---:|---:|
-| Passing cases | 29 | 61 | 61 | 0 |
-| Known defects | 12 | 24 | 18 | 6 |
+| Passing cases | 29 | 71 | 71 | 0 |
+| Known defects | 12 | 26 | 20 | 6 |
 | Deliberate failure | 1 | 1 | 0 | 1 |
+
+## Newman HTML reports
+- [Passing cases](passing-reviewed.html)
+- [Known defects](known-defects-reviewed.html)
+- [Deliberate failure](deliberate-failure-reviewed.html)
 
 ## Findings
 - TC-API-003: Alphabetic mobile numbers were accepted.
@@ -28,3 +33,4 @@ TC-API-013 initially returned HTTP 503. The subsequent run passed.
 ## Deliberate failure
 The test expected responseCode 200 for an unknown email.
 The API returned responseCode 404. Newman detected the intended failure.
+The request is included in the Deliberate failure folder.
